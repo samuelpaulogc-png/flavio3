@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flávio Magalhães · Social media designer</title>
+<meta name="description" content="Design que comunica, posiciona e vende. Critério antes da ferramenta. Social media design, direção de arte e diagnóstico de perfil em Goiânia.">
+<meta name="theme-color" content="#050505">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#F5720E; --orange-dark:#B4520A; --black:#050505; --surface:#141414; --paper:#F0F0F0;
+  --white:#fff; --ink:#111; --muted:#8A8A8A; --border:#2A2A2A;
+  --gutter:clamp(20px,5.5vw,88px);
+  --pre-d:1.1s; /* atraso extra da entrada da Hero: o obturador da abertura abre em ~2,3 s */
+  /* escala única de títulos e textos de apoio das seções */
+  --h2:clamp(36px,4.4vw,64px);
+  --lead:clamp(17px,1.35vw,20px);
+  --r:6px; /* canto único de todas as imagens */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+::selection{background:var(--orange);color:var(--black)}
+/* (o grão fixo sobre a página saiu em 19/12/2026: preto em mix-blend-mode:screen não aparece, e a camada
+   obrigava o navegador a recompor a tela inteira a cada quadro) */
+
+.o{color:var(--orange)}
+.serif{font-family:'DM Serif Display',serif;font-weight:400;letter-spacing:0}
+.kicker{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.paper .kicker{color:var(--orange-dark)}
+.sig{font-family:'Poppins';font-weight:300;font-size:17px;letter-spacing:-.01em}
+.sig b{font-weight:700}
+h1,h2,h3{font-family:'Poppins';font-weight:800;letter-spacing:-.025em;line-height:1}
+h2{font-size:var(--h2)}
+section{position:relative;padding:clamp(72px,11vw,150px) var(--gutter)}
+.paper{background:var(--paper) var(--noise);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-family:'Poppins';font-weight:500;font-size:15px;line-height:1;transition:transform .3s var(--ease),background .3s}
+.pill.cta{background:var(--orange);color:var(--black);font-weight:600}
+.pill.cta:hover{transform:translateY(-2px);background:#ff8a1f}
+.pill.ghost{border:1px solid rgba(255,255,255,.28)}
+.pill.ghost:hover{background:rgba(255,255,255,.1)}
+.pill i{font-style:normal;transition:transform .3s var(--ease)}
+.pill:hover i{transform:translateX(4px)}
+
+/* entrada: subida curta + fade */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- 0 preloader: "nome que acende + obturador" (versão A, escolhida em 19/11/2026) ----------
+   FLÁVIO MAGALHÃES começa apagado e acende letra por letra com o contador, na onda de cor do Sobre
+   (apagada → laranja → branca; MAGALHÃES: apagada → branca → laranja). Uma linha laranja enche no pé.
+   No 100, uma linha laranja corta a tela ao meio e as duas metades abrem como um obturador.
+   A cena é a mesma nas duas metades (.pre-half.t / .b); cada metade mostra só a sua parte. */
+.pre{position:fixed;inset:0;z-index:100;pointer-events:none;animation:pre-hide .01s linear 1.2s forwards} /* sem JS, some sozinho */
+.js .pre{animation:none}
+.pre.gone{display:none}
+.pre-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--black);pointer-events:auto;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+.pre-half.t{top:0}
+.pre-half.b{bottom:0}
+.pre-scene{position:absolute;left:0;right:0;height:100vh;height:100dvh;color:var(--white)}
+.pre-half.t .pre-scene{top:0}
+.pre-half.b .pre-scene{bottom:0}
+.pre.open .pre-half.t{transform:translateY(-101%)}
+.pre.open .pre-half.b{transform:translateY(101%)}
+.pre-corner{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));font-family:'Poppins';font-weight:500;font-size:13px;line-height:1.3;letter-spacing:-.01em;color:#8f8d88;transition:opacity .25s}
+.pre-corner.l{left:var(--gutter)}
+.pre-corner.r{right:var(--gutter)}
+.pre-name{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;flex-wrap:wrap;column-gap:.28em;padding:0 20px;font-family:'Poppins';font-weight:500;font-size:clamp(40px,8.6vw,150px);line-height:.95;letter-spacing:-.045em;color:#efeeeb}
+.pre-name .w{display:inline-flex;white-space:nowrap}
+.pre-name .acc{color:var(--orange)}
+.js .pre-name [data-c]{color:rgba(240,238,233,.14)}
+.js .pre-name [data-c][data-lit]{animation:pre-wave .45s ease both}
+.js .pre-name .acc [data-c][data-lit]{animation-name:pre-wave-acc}
+@keyframes pre-wave{0%{color:rgba(240,238,233,.14)}30%{color:var(--orange)}100%{color:#efeeeb}}
+@keyframes pre-wave-acc{0%{color:rgba(240,238,233,.14)}30%{color:#efeeeb}100%{color:var(--orange)}}
+.pre-foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;transition:opacity .25s}
+.pre-track{position:relative;flex:1;height:1px;margin-bottom:.55em;background:rgba(255,255,255,.14)}
+.pre-track i{position:absolute;inset:0;background:var(--orange);transform-origin:left;transform:scaleX(var(--pp,0))}
+.pre-count{font-family:'Poppins';font-weight:400;font-size:clamp(44px,6vw,92px);line-height:.8;letter-spacing:-.04em;color:#efeeeb;font-variant-numeric:tabular-nums}
+.pre-count small{font-size:.32em;letter-spacing:0;color:var(--orange);margin-left:.08em}
+.pre-cut{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:2;background:var(--orange);transform:scaleX(0);transition:transform .35s cubic-bezier(.76,0,.24,1),opacity .4s ease .5s}
+.pre.cutting .pre-cut{transform:scaleX(1)}
+.pre.open .pre-cut{opacity:0}
+.pre.cutting .pre-foot,.pre.cutting .pre-corner{opacity:0}
+@keyframes pre-hide{to{opacity:0;visibility:hidden}}
+@media (max-width:600px){.pre-name{font-size:13vw;line-height:1}} /* celular: FLÁVIO / MAGALHÃES em duas linhas */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* onda por caractere: a letra pisca no acento e volta */
+@keyframes hw{45%{color:var(--flash,var(--orange))}}
+[data-hw]:hover .c{animation:hw .4s both;animation-delay:calc(var(--hwi)*16ms)}
+.pill.cta{--flash:#fff}
+
+/* cursor de marca */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur.on{opacity:1}
+.cur span{display:flex;align-items:center;justify-content:center;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:999px;background:var(--orange);color:var(--black);font-family:'Poppins';font-weight:600;font-size:0;white-space:nowrap;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),font-size .2s}
+.cur.big span{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:14px}
+
+/* ---------- 1 topo ---------- */
+/* o menu fica só no alto da Hero e rola junto com ela (sem barra fixa nas outras seções) */
+.top{position:absolute;top:0;left:0;right:0;z-index:50;display:flex;justify-content:flex-end;align-items:center;padding:18px var(--gutter)}
+.nav{display:flex;gap:clamp(28px,3.2vw,54px);font-family:'Poppins';font-weight:400;font-size:16px}
+.nav a{position:relative;padding:6px 0}
+.nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover:after{transform:scaleX(1)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 18px;font-family:'Poppins';font-weight:500;font-size:14px;cursor:pointer}
+
+/* ---------- 2 hero ----------
+   Prancheta de referência: 1672 × 941. A largura define a escala;
+   janelas baixas rolam sem comprimir a composição ou estreitar suas margens. */
+.top{--u:calc(100vw / 1672);padding:calc(27 * var(--u)) calc(88 * var(--u))}
+.top .sig{display:inline-flex;align-items:center;gap:.25em;font-size:calc(26.3 * var(--u));line-height:1.3;white-space:nowrap}
+.top .sig i{display:inline-block;width:calc(40 * var(--u));height:calc(3 * var(--u));margin-left:calc(14 * var(--u));background:#ff7300}
+.nav{gap:calc(54 * var(--u));font-size:calc(18.5 * var(--u));line-height:1.4}
+.hero{--u:calc(100vw / 1672);--orange:#ff7300;min-height:100svh;padding:0;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-in{position:relative;width:100%;height:calc(941 * var(--u));flex:none;margin:auto}
+.hero .kicker{position:absolute;z-index:3;left:calc(88 * var(--u));top:calc(148 * var(--u));display:flex;align-items:center;gap:calc(14 * var(--u));color:var(--white);font-size:calc(17.5 * var(--u));font-weight:400;line-height:1.4;letter-spacing:.15em;white-space:nowrap}
+.hero .kicker i{display:inline-block;width:calc(16 * var(--u));height:calc(2 * var(--u));background:var(--orange)}
+.hero-stage{position:absolute;inset:0}
+.hero h1{position:absolute;left:calc(88 * var(--u));right:calc(82 * var(--u));top:calc(207 * var(--u));margin:0;font-weight:400;line-height:1}
+.hero-big{position:relative;display:block;height:calc(266 * var(--u));font-family:'Poppins',Arial,sans-serif;font-size:calc(370 * var(--u));font-weight:400;line-height:.7;letter-spacing:0;color:#ede8df}
+/* Ajustes ópticos por letra reproduzem o lettering largo do protótipo. */
+.hero-big>span{position:absolute;top:0;transform-origin:left center}
+.hero-big .letter-f{left:calc(1 * var(--u));top:calc(3 * var(--u));width:calc(201 * var(--u));height:calc(260 * var(--u));font-size:0;background:currentColor;clip-path:polygon(0 0,100% 0,100% 10.5%,17.4% 10.5%,17.4% 42%,93% 42%,93% 53%,17.4% 53%,17.4% 100%,0 100%)}
+.hero-big .letter-l{left:calc(224 * var(--u));top:calc(2 * var(--u));width:calc(147 * var(--u));height:calc(260 * var(--u));font-size:0;background:currentColor;clip-path:polygon(0 0,23.8% 0,23.8% 88%,100% 88%,100% 100%,0 100%)}
+.hero-big .letter-a{left:calc(368 * var(--u));transform:scaleX(1.086)}
+.hero-big .letter-v{left:calc(937 * var(--u));transform:scaleX(1.015)}
+.hero-big .letter-i{left:calc(1166 * var(--u))}
+.hero-big .letter-o{left:calc(1236 * var(--u));transform:scale(.965,1.045);transform-origin:left top}
+.hero-big:after{content:"";position:absolute;left:calc(488 * var(--u));top:calc(-74 * var(--u));width:calc(70 * var(--u));height:calc(54 * var(--u));background:currentColor;clip-path:polygon(44% 0,100% 0,33% 100%,0 100%)}
+.hero-sub{position:absolute;z-index:3;left:calc(86 * var(--u));top:calc(490 * var(--u));font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:calc(56 * var(--u));line-height:1;letter-spacing:.685em;color:#f15d00}
+.hero-arc,.hero-fig{position:absolute;left:0;top:0;width:100%;height:calc(941 * var(--u));max-width:none;pointer-events:none}
+.hero-arc{z-index:1;overflow:visible}
+.hero-arc path{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js .hero-arc path{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) calc(1.9s + var(--pre-d))}
+.js .hero.ready .hero-arc path{stroke-dashoffset:0}
+.hero-fig{z-index:2;top:calc(8 * var(--u));-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 98%);mask-image:linear-gradient(180deg,#000 76%,transparent 98%);user-select:none}
+.js .hero-fig{opacity:0;transition:opacity 1.1s var(--ease) calc(1.35s + var(--pre-d))}
+.js .hero.ready .hero-fig{opacity:1}
+.hero-copy{position:absolute;z-index:3;left:calc(88 * var(--u));top:calc(595 * var(--u))}
+.hero-copy p{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:calc(29 * var(--u));line-height:1.22;letter-spacing:-.025em}
+.hero-copy hr{border:0;width:calc(60 * var(--u));height:calc(3 * var(--u));background:var(--orange);margin:calc(24 * var(--u)) 0 calc(17 * var(--u))}
+.hero-copy .serif{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:calc(36 * var(--u));line-height:1.12;letter-spacing:-.04em;color:#f1efeb}
+.hero-copy .serif em{font-style:normal;color:#bcbab5}
+/* As duas mensagens ocupam as bordas, deixando o retrato respirar. */
+@media (min-width:761px){
+  .hero .kicker{display:none}
+  .hero-arc{display:none}
+  .hero-copy{display:contents}
+  .hero-copy p,.hero-copy .serif{position:absolute;z-index:3;font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:clamp(14px,1.25vw,19px);line-height:1.25;letter-spacing:-.025em}
+  .hero-copy>p:first-child{left:calc(88 * var(--u));top:clamp(78px,7vw,120px)}
+  .hero-copy .serif{right:calc(88 * var(--u));bottom:calc(135 * var(--u));text-align:right;color:#f1efeb}
+  .hero-copy hr{display:none}
+}
+/* tablet em pé: a frase desce para baixo do nome, em vez de cruzar com ele */
+@media (min-width:761px) and (max-width:1000px){.hero-copy>p:first-child{top:calc(600 * var(--u))}}
+/* véu da faixa fixa: o conteúdo escurece antes de passar por baixo dela, e nenhum texto cruza com outro */
+body:after{content:"";position:fixed;z-index:59;left:0;right:0;bottom:0;height:calc(100vw * 101 / 1672 + 40px);pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,0),rgba(5,5,5,.72) 30%,var(--black) 58%)}
+/* faixa de serviços fixa no rodapé da tela (referência: barra fixa de meermohsin.me).
+   Fica fora da .hero, que isola o empilhamento; o mix-blend-mode deixa o texto branco no
+   escuro e preto sobre o cinza-papel. As marcas laranja ficam num elemento à parte, sem blend. */
+.hero-bar,.hero-ticks{--u:calc(100vw / 1672);position:fixed;z-index:60;left:calc(88 * var(--u));pointer-events:none}
+.hero-bar{right:calc(88 * var(--u));bottom:calc(41 * var(--u));display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:center;font-family:'Inter',Arial,sans-serif;font-weight:500;font-size:clamp(11px,calc(15 * var(--u)),15px);line-height:1.3;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;list-style:none;color:#fff;mix-blend-mode:difference}
+.hero-ticks{bottom:calc(89 * var(--u));width:calc(156 * var(--u));height:max(8px,calc(12 * var(--u)));background:repeating-linear-gradient(90deg,var(--orange) 0 calc(2.5 * var(--u)),transparent calc(2.5 * var(--u)) calc(6.7 * var(--u)))}
+.hero-bar .service{text-align:center}
+.hero-bar .cross{width:17px;height:17px}
+.hero-bar .cross i{display:block;width:100%;height:100%;background:linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) center/1px 100% no-repeat;will-change:transform}
+/* entrada das cruzes como na referência: de rotate(90deg) scale(0) ao normal, 1 s, power3.out;
+   depois o JS gira o traço interno (i) conforme a rolagem */
+.js .hero-bar .cross{transform:rotate(90deg) scale(0);transition:transform 1s cubic-bezier(.215,.61,.355,1);transition-delay:calc(1.6s + var(--pre-d) + var(--ci,0) * 90ms)}
+.js .hero-bar.in .cross{transform:none}
+.js .hero-bar.rv,.js .hero-ticks.rv{transition-delay:calc(1.45s + var(--pre-d))}
+.js .hero .rv{transition-delay:calc(1.45s + var(--pre-d) + var(--i,0)*80ms)}
+/* Em telas baixas, a faixa continua dentro da primeira dobra. */
+@media (min-width:761px) and (min-aspect-ratio:19/10){
+  .hero-in{height:100svh;min-height:600px}
+  .top .nav{display:none}
+  .hero .kicker{display:none}
+  .hero h1{top:26%}
+  .hero-sub{top:calc(26% + 283 * var(--u))}
+  .hero-fig,.hero-arc{left:50%;top:0;width:auto;height:100%;aspect-ratio:1672/941;transform:translateX(-50%)}
+  .hero-arc{top:7svh;-webkit-mask-image:linear-gradient(#000 75%,transparent 90%);mask-image:linear-gradient(#000 75%,transparent 90%)}
+  .hero-copy>p:first-child{top:78px}
+  .hero-copy .serif{bottom:125px}
+  .hero-bar{bottom:24px}
+  .hero-ticks{bottom:68px}
+  body:after{height:118px}
+}
+@media (min-width:761px) and (min-aspect-ratio:21/9){
+  .hero-big{font-size:calc(300 * var(--u))}
+  .hero-big .letter-f,.hero-big .letter-l{height:calc(211 * var(--u))}
+  .hero-sub{top:calc(26% + 230 * var(--u));font-size:calc(46 * var(--u))}
+}
+@media (max-width:760px){
+  .top{padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px))}
+  .top .sig{font-size:17px}
+  .top .sig i{width:24px;height:2px;margin-left:6px}
+  /* Hero do celular (19/11/2026), composição da Hero mobile de meermohsin.me:
+     nome inteiro no alto, retrato vertical grande no centro e as duas frases no pé,
+     uma de cada lado, acima da faixa fixa. Nada se sobrepõe.
+     --nt: topo do nome · --ch: altura das maiúsculas · --ft: topo do retrato */
+  .hero{--nt:calc(84px + env(safe-area-inset-top,0px));--ch:calc((100vw - 40px) * 266 / 1170);--ft:calc(var(--nt) + var(--ch) + 46px);
+    position:relative;display:block;height:100svh;min-height:560px;padding:0}
+  .hero-in{position:absolute;inset:0;height:auto;display:block}
+  .hero-in:after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,0),rgba(5,5,5,.88) 70%)}
+  .hero .kicker{display:none}
+  .hero-stage{position:absolute;inset:0;height:auto;margin:0}
+  /* "FLÁVIO" contínuo: no desktop o retrato ocupa o vão entre Á e V; aqui o vão sai */
+  .hero h1{--u:calc((100vw - 40px) / 1170);left:20px;right:auto;top:var(--nt);width:calc(100vw - 40px);z-index:1}
+  .hero-big .letter-v{left:calc(590 * var(--u))}
+  .hero-big .letter-i{left:calc(819 * var(--u))}
+  .hero-big .letter-o{left:calc(889 * var(--u))}
+  .hero-sub{left:20px;top:calc(var(--nt) + var(--ch) + 14px);font-size:clamp(12px,3.9vw,17px);letter-spacing:.62em}
+  .hero-arc{display:none}
+  /* o retrato encolhe em telas baixas para o queixo e a mão ficarem acima das frases */
+  .hero-fig{z-index:2;top:var(--ft);left:50%;width:min(100vw,560px,calc((100svh - var(--ft) - 132px) / .47 * .5635));height:auto;transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(#000 58%,transparent 94%);mask-image:linear-gradient(#000 58%,transparent 94%)}
+  .hero-copy{position:absolute;z-index:3;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0}
+  .hero-copy p{font-size:clamp(14px,4vw,16px);line-height:1.3;letter-spacing:-.02em}
+  .hero-copy>p:first-child{max-width:52%}
+  .hero-copy hr{display:none}
+  .hero-copy .serif{font-size:clamp(14px,4vw,16px);line-height:1.3;letter-spacing:-.02em;text-align:right;color:#f1efeb}
+  .hero-bar{left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));white-space:normal;font-size:clamp(10px,2.2vw,11px);line-height:1.2;gap:4px;grid-template-columns:repeat(7,auto);justify-content:space-between;white-space:nowrap}
+  .hero-bar .cross{width:11px;height:11px}
+  .hero-ticks{left:max(20px,env(safe-area-inset-left,0px));bottom:calc(42px + env(safe-area-inset-bottom,0px));width:88px;height:8px}
+  body:after{height:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- 3 apresentação (vinda de prototipo-sobre-galeria.html) ----------
+   Texto central com a onda de cor do Pamidor guiada pelo scroll e seis imagens em dois
+   triângulos espelhados, abertos para o texto:  <  texto  >                              */
+.ab{position:relative;padding:0;background:var(--black);color:#f0eee9;isolation:isolate} /* sem o padding padrão de section: as imagens usam a largura toda */
+.ab:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(14.2857% - 1px),rgba(255,255,255,.045) calc(14.2857% - 1px),rgba(255,255,255,.045) 14.2857%);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.ab-stage{position:relative;min-height:100svh;display:grid;place-items:center;padding:clamp(80px,10vw,140px) var(--gutter);overflow:hidden}
+.ab-copy{position:relative;z-index:2;max-width:min(900px,56vw);text-align:center} /* 18 letras-base de largura em qualquer tela: as mesmas quebras de linha */
+.ab-copy h2{font-family:'Poppins',Arial,sans-serif;font-weight:500;font-size:clamp(28px,3.1vw,50px);line-height:1.16;letter-spacing:-.045em;text-wrap:pretty}
+.ab-copy .accent{color:var(--orange)}
+.ab-copy .w{display:inline-block;white-space:nowrap}
+/* --pad é o respiro vertical da versão anterior da seção; os triângulos cabem dentro dele */
+.ab{--pad:clamp(64px,9.5vw,132px)}
+.ab-col{position:absolute;inset:0;z-index:1;pointer-events:none;--gap:2svh;
+  --ph:min(calc(10vw * 4 / 3),calc((100svh - var(--pad) * 2 - var(--gap) * 2) / 3));--pw:calc(var(--ph) * .75);
+  --outer:2.6vw;--inner:calc(var(--outer) + var(--pw) * .75)}
+.ab-pic{position:absolute;margin:0;width:var(--pw);aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:#141414}
+.ab-pic img{width:100%;height:100%;object-fit:cover}
+.ab-pic.face img{object-position:50% 8%}
+.ab-pic.t{top:calc(50% - var(--ph) * 1.5 - var(--gap))}
+.ab-pic.m{top:calc(50% - var(--ph) / 2)}
+.ab-pic.b{top:calc(50% + var(--ph) / 2 + var(--gap))}
+.ab-l .t,.ab-l .b{left:var(--inner)}
+.ab-l .m{left:var(--outer);transform:translateX(calc((1 - var(--k,1)) * (var(--inner) - var(--outer))))}
+.ab-r .t,.ab-r .b{right:var(--inner)}
+.ab-r .m{right:var(--outer);transform:translateX(calc((1 - var(--k,1)) * (var(--outer) - var(--inner))))}
+@media (prefers-reduced-motion:no-preference){
+  .js .ab{height:235svh} /* 100svh + 135svh de percurso, como no Pamidor */
+  .js .ab-stage{position:sticky;top:0;height:100svh;padding:var(--pad) var(--gutter)}
+  .js .ab-col{will-change:transform}
+  .js .ab-pic{will-change:clip-path}
+  .js .ab-pic img{will-change:transform,filter}
+  /* onda de cor: o scroll define quantas letras têm [data-lit]; cada uma roda char-wave */
+  .js .ab-copy [data-c]{color:rgba(240,238,233,.17);transition:color .2s linear}
+  .js .ab-copy [data-c][data-lit]{animation:char-wave .4s ease both}
+  .js .ab-copy .accent [data-c][data-lit]{animation-name:char-wave-accent}
+}
+@keyframes char-wave{
+  0%{color:rgba(240,238,233,.17);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  30%{color:var(--orange);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  100%{color:#f0eee9}}
+@keyframes char-wave-accent{
+  0%{color:rgba(240,238,233,.17);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  30%{color:#f0eee9;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  100%{color:var(--orange)}}
+/* telas estreitas ou mais altas que largas: os triângulos viram ^ acima e v abaixo do texto */
+@media (max-width:960px), (max-aspect-ratio:5/4){
+  .ab-copy{max-width:min(640px,100%)}
+  .ab-copy h2{font-size:clamp(21px,min(6.6vw,4.6svh),34px)}
+  .ab-col{--pw:min(22vw,13svh);--dip:calc(var(--pw) * .4 * var(--k,1))}
+  .ab-pic.t,.ab-pic.m,.ab-pic.b{top:auto;bottom:auto;left:auto;right:auto;transform:none}
+  .ab-l .t{left:var(--gutter);top:calc(var(--pad) + var(--dip))}
+  .ab-l .m{left:calc(50% - var(--pw) / 2);top:var(--pad)}
+  .ab-l .b{right:var(--gutter);top:calc(var(--pad) + var(--dip))}
+  .ab-r .t{left:var(--gutter);bottom:calc(var(--pad) + var(--dip))}
+  .ab-r .m{left:calc(50% - var(--pw) / 2);bottom:var(--pad)}
+  .ab-r .b{right:var(--gutter);bottom:calc(var(--pad) + var(--dip))}
+}
+@media (max-width:760px){
+  .ab{--pad:clamp(44px,8vh,76px)} /* respiro do celular */
+  /* Celular (19/11/2026): as fileiras de imagens deixam de grudar nas bordas da tela e passam a
+     acompanhar o texto, sempre a uma distância fixa dele (^ em cima, texto, v embaixo).
+     O conjunto fica centralizado, acima da faixa fixa de serviços. O espaço Hero → Sobre é
+     ajustado no JS (abGap): 84 px, metade dos 168 px das outras seções, a pedido do usuário. */
+  .ab-stage,.js .ab-stage{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(22px,3.6svh,30px); /* stretch: as fileiras ocupam a largura toda */
+    padding:16px var(--gutter) calc(72px + env(safe-area-inset-bottom,0px))}
+  .ab-col{--pw:min(22vw,11svh);position:relative;inset:auto;flex:none;height:calc(var(--pw) * 4 / 3 + var(--pw) * .4)} /* altura da capa + o maior desnível; 11svh para caber em telas baixas */
+  .ab-l{order:1}.ab-copy{order:2}.ab-r{order:3}
+  .ab-l .t,.ab-l .b{top:var(--dip);bottom:auto}
+  .ab-l .m{top:0;bottom:auto}
+  .ab-r .t,.ab-r .b{top:auto;bottom:var(--dip)}
+  .ab-r .m{top:auto;bottom:0}
+  .ab-l .t,.ab-r .t{left:0}.ab-l .b,.ab-r .b{right:0} /* o respiro lateral já vem do padding da área fixa */
+}
+.cap{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.02em;text-transform:uppercase}
+
+/* ---------- 5 projetos · vitrine (22/12/2026) ---------- */
+.pj{padding:0 var(--gutter);overflow-x:clip;background:var(--black);z-index:1} /* z-index: a margem negativa até o Laboratório não pode cobrir o fim da seção */
+.pj-head{margin-bottom:24px}
+.pj-head h2{font-weight:500;letter-spacing:-.035em;color:#efeeeb}
+/* VITRINE: espelho da seção Projetos de hofstaetterarquitetura.com.br (lido no código em 22/12/2026).
+   Lá: slide de 64% da largura, 560 px, 22 px entre eles, canto 5; o seguinte aparece cortado; barra de vidro a 22 px das bordas
+   (canto 12, borda branca 22%, desfoque 20); contador e duas setas redondas de 49 px na linha do título; imagem cresce 3,5% no ponteiro.
+   Aqui: o slide é o par de posts inteiro e a barra pega só a borda de baixo, para não esconder a arte. */
+.vt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.vt-ct{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.vt-n{margin-right:18px;font-size:13px;letter-spacing:.14em;color:#a8aaa3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt-ar{display:grid;place-items:center;width:49px;height:49px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#efeeeb;cursor:pointer;transition:background-color .2s,opacity .2s}
+.vt-ar svg,.vt-c svg{width:20px;height:20px}
+.vt-ar:hover{background-color:rgba(255,255,255,.14)}
+.vt-ar:disabled{opacity:.35;cursor:default}
+.vt{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r)}
+.vt::-webkit-scrollbar{display:none}
+.vt.drag{scroll-snap-type:none;cursor:grabbing}
+.vt.drag a{pointer-events:none}
+.vt-i{position:relative;flex:0 0 var(--w,64%);scroll-snap-align:start;overflow:hidden;border-radius:var(--r);background:#121212;-webkit-user-select:none;user-select:none}
+.vt-im{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:3/2;margin-bottom:72px;transform-origin:50% 100%;transition:transform .7s}
+.vt-im img{width:100%;height:100%;object-fit:cover}
+.vt-i:hover .vt-im{transform:scale(1.035)}
+.vt-c{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:12px 16px 12px 22px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:linear-gradient(135deg,rgba(40,40,40,.72),rgba(18,18,18,.62));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff}
+.vt-c small{display:block;margin-bottom:2px;font-size:13px;line-height:1.4;color:#d2d2cc}
+.vt-c strong{display:block;font-family:'Poppins';font-weight:500;font-size:clamp(20px,1.75vw,28px);line-height:1.2;letter-spacing:-.02em}
+.vt-c i{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);transition:background-color .3s,color .3s}
+.vt-i:hover .vt-c i{background:var(--orange);color:var(--black)}
+@media (max-width:800px){
+  .vt-head{align-items:flex-end}
+  .vt-n{margin:0;font-size:12px}
+  .vt-ct{flex-wrap:wrap;justify-content:flex-end;width:98px;gap:8px 8px}
+  .vt-n{width:100%;text-align:right}
+  .vt-ar{width:44px;height:44px}
+  .vt{gap:14px;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter);border-radius:0}
+  .vt-i{flex-basis:calc((100vw - 2 * var(--gutter)) * .91);scroll-snap-stop:always}
+  .vt-im{display:block;aspect-ratio:3/4}
+  .vt-im img+img{display:none}
+  .vt-c{left:10px;right:10px;bottom:10px}
+}
+@media (max-width:400px){ .vt-head{gap:12px} .vt-c{padding:10px 12px 10px 14px;gap:8px} .vt-head h2{font-size:clamp(28px,8.6vw,34px)} }
+@media (prefers-reduced-motion:reduce){ .vt *{transition:none!important} }
+
+/* ---------- sanfona .pp-* (hoje só em 7 serviços; antes também em Projetos) · espelho do "Selected Projects" de pamidordesign.co (26/11/2026) ----------
+   Lido no código da página (1360 × 680): lista-sanfona de altura fixa (606 px = 270 + 3 × 112); a linha ativa tem
+   min-height 270 e as outras 112, com transição de 0,5 s; na ativa o nome fica na cor de destaque, aparece o botão
+   "Jump To Project" (borda, seta que gira −45° no hover), os detalhes surgem sob o nome e a capa 3:2 de 330 × 220
+   aparece à direita (opacidade 0 → 1); no hover da capa sobe um degradê com etiquetas. Lá a ativa muda pelo mouse.
+   Aqui: fundo preto, destaque laranja e detalhes só com dados reais. Sem trava desde 22/12/2026: a rolagem comum abre
+   cada linha quando a lista passa pela tela, e o mouse abre a que estiver sob ele. */
+.pp{--u:1;--n:5;padding:0;background:var(--black)}
+/* --u = a unidade da referência (lá, --px): toda medida abaixo é o valor do Pamidor em 1360 px × --u (JS) */
+.pp-head{padding:0 var(--gutter);margin-bottom:var(--pp-hm,24px)}
+.pp-head h2{font-weight:500;letter-spacing:-.035em;color:#efeeeb}
+.pp-stage{position:relative;padding:0 var(--gutter)}
+.pp-hr{height:1px;background:rgba(239,238,235,.16)}
+.pp-list{list-style:none;border-top:1px solid rgba(239,238,235,.16)}
+.pp-item{position:relative;overflow:hidden}
+.pp-a{display:block;padding:24px 0}
+.pp-grid{display:grid;grid-template-columns:1fr;align-items:start}
+.pp-l{min-width:0;position:relative}
+.pp-row{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pp-nm{font-family:'Poppins';font-weight:500;font-size:clamp(28px,7.4vw,40px);line-height:1.1;letter-spacing:-.015em;color:#efeeeb;text-wrap:balance;opacity:.45;transition:color .3s,opacity .3s}
+.pp-item.on .pp-nm{color:var(--orange);opacity:1}
+.pp-btn{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;padding:9px 18px;border-radius:999px;border:1px solid rgba(239,238,235,.25);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:-.01em;color:#efeeeb;opacity:.45;transition:opacity .3s,background-color .3s,color .3s,border-color .3s}
+.pp-item.on .pp-btn{opacity:1;border-color:#efeeeb}
+.pp-btn svg{width:16px;height:16px;flex-shrink:0;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pp-btn:hover{background:#efeeeb;color:var(--black);border-color:#efeeeb}
+.pp-btn:hover svg{transform:rotate(-45deg)}
+.pp-dl{display:none}
+.pp-dl dt{font-size:12px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:#9A9A98}
+.pp-dl dd{margin-top:4px;font-size:15px;line-height:1.55;letter-spacing:-.01em;color:#efeeeb;white-space:nowrap}
+.pp-cover{position:relative;display:block;margin-top:24px;aspect-ratio:16/10;width:100%;overflow:hidden;border-radius:var(--r)}
+.pp-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp-over{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgba(4,4,4,0) 19%,rgba(4,4,4,.94) 100%)}
+.pp-chips{display:flex;flex-wrap:wrap;gap:7px;padding:14px;transform:translateY(6px);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.pp-chips span{padding:9px;border:1px solid rgba(255,255,255,.2);background:rgba(20,20,20,.7);font-size:11px;line-height:1;letter-spacing:-.01em;color:#fff}
+.pp-cover:hover .pp-over{opacity:1}
+.pp-cover:hover .pp-chips{transform:none}
+@media (min-width:1024px){
+  /* 4 linhas: 606 px, como lá. As linhas têm todas a altura da aberta (270) e ficam empilhadas: a de baixo cobre a sobra
+     da de cima e só DESLIZA (transform). Antes a altura era animada e o navegador refazia o layout a cada quadro. */
+  .pp-list{position:relative;overflow:hidden;height:calc((270px + (var(--n) - 1) * 112px) * var(--u) + 1px);border-bottom:1px solid rgba(239,238,235,.16)}
+  .pp-item{position:absolute;left:0;right:0;top:0;height:calc(270px * var(--u));background:var(--black);transform:translate3d(0,calc((var(--i,0) * 112px + var(--o,0) * 158px) * var(--u)),0);transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+  .pp-item:nth-child(2){--i:1}.pp-item:nth-child(3){--i:2}.pp-item:nth-child(4){--i:3}.pp-item:nth-child(5){--i:4}.pp-item:nth-child(6){--i:5}
+  .pp-item.on ~ .pp-item{--o:1}
+  .pp-a{padding:calc(24px * var(--u)) 0}
+  .pp-grid{grid-template-columns:1fr calc(330px * var(--u));column-gap:40px}
+  .pp-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+  .pp-nm{font-size:calc(56px * var(--u))}
+  .pp-btn{font-size:max(13px,calc(15px * var(--u)));padding:calc(9px * var(--u)) calc(18px * var(--u))}
+  .pp-dl{display:flex;position:absolute;left:0;top:100%;margin-top:calc(28px * var(--u));max-width:100%;flex-wrap:wrap;gap:8px calc(48px * var(--u));opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+  .pp-dl dt{font-size:max(12px,calc(12px * var(--u)))}
+  .pp-dl dd{font-size:max(13px,calc(15px * var(--u)))}
+  .pp-item.on .pp-dl{opacity:1;transform:none}
+  .pp-c{grid-column:2;opacity:0;transition:opacity .45s cubic-bezier(.22,1,.36,1);will-change:opacity}
+  .pp-item.on .pp-c{opacity:1}
+  .pp-cover{margin-top:0;aspect-ratio:3/2;width:calc(330px * var(--u))}
+  .pp-over{display:flex}
+  .pp-item .pp-hr{position:absolute;left:0;right:0;top:0}
+  .pp-item:first-child .pp-hr{display:none}
+}
+/* celular: lista empilhada como a do Pamidor no celular (375 px): 32 px em cima e embaixo de cada item, nome de 26 px
+   sem apagar, botão de 48 px sempre visível (borda a 25%; inteira no item em destaque) e a capa em largura total, 16:10,
+   24 px abaixo (o mesmo tamanho de lá; a imagem é cortada pelo centro, a pedido do usuário). */
+@media (max-width:1023px){
+  .pp-a{padding:32px 0}
+  .pp-nm{font-size:clamp(26px,7.4vw,32px);opacity:1}
+  .pp-btn{min-height:48px;padding:9px 22px;opacity:1}
+  .pp-cover{margin-top:24px;aspect-ratio:16/10}
+}
+
+/* ---------- 6 laboratório · espelho do "Visual Archive" de prathamfolio.com (19/12/2026) ----------
+   Lido no código da página (1360 × 680): o título gigante (Poppins 600, 200 px, entrelinha 180, −13 px) fica preso no
+   centro, em cinza quase do fundo; as peças (242 a 350 px de largura, em colunas a 10, 30, 50 e 70%) sobem por cima
+   dele com a rolagem, desfocadas até 5 px ao entrar e ao sair e nítidas no meio da tela (30 a 70% do percurso), com
+   velocidades um pouco diferentes; pastas em 3D giram entre elas.
+   Aqui: fundo preto, as capas do Flávio, pastas no laranja da marca e, presos junto do título, o texto e o botão do
+   WhatsApp (ficam livres na chegada e no fim). A rolagem é comum, sem trava. Percurso: 8 capas em 2,9 telas (lá, 15 em 6,9).
+   Sem html.lab-pin (movimento reduzido, tela muito baixa ou sem JS): título, texto, botão e as capas em grade. */
+.lab{padding:0;background:var(--black);isolation:isolate}
+.lab-track{position:relative}
+.lab-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,11vw,150px) var(--gutter) clamp(32px,5vw,64px)}
+.lab-title{font-weight:600;font-size:min(13.4vw,36svh);line-height:.9;letter-spacing:-.065em;white-space:nowrap;color:#2b2b2b}
+.lab-txt{max-width:460px;margin-top:clamp(20px,2.4vw,36px);color:rgba(255,255,255,.82);font-size:var(--lead);text-wrap:balance}
+.lab-more{margin-top:clamp(20px,2vw,28px)}
+.lab-more .pill{gap:16px;min-height:54px;padding:6px 6px 6px 22px;white-space:nowrap} /* o mesmo botão do Contato: seta no círculo preto */
+.lab-more .pill i{width:42px;height:42px;flex:0 0 42px;border-radius:50%;font-size:0;color:transparent;background:#101111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat}
+.lab-more .pill:hover i{transform:translateX(2px) rotate(-45deg)}
+.lab-files{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);padding:0 var(--gutter) clamp(72px,11vw,150px)}
+.lab-p{margin:0}
+.lab-p img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--surface);user-select:none;-webkit-user-drag:none}
+.lab-f{display:none}
+/* modo preso: --lu é 1% da largura, limitado pela altura da tela; cada peça diz a coluna (--x), a altura (--y) e a largura (--w) */
+.lab-pin .lab{--lu:min(1vw,1.95svh)}
+.lab-pin .lab-track{height:390svh}
+.lab-pin .lab-stage{position:sticky;top:0;height:100svh;padding-top:0;padding-bottom:0;overflow:hidden}
+.lab-pin .lab-files{display:block;padding:0;position:absolute;inset:0;z-index:2;pointer-events:none}
+.lab-pin .lab-p,.lab-pin .lab-f{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1svh);width:calc(var(--w) * var(--lu));will-change:transform}
+.lab-pin .lab-f{display:block}
+.lab-pin .lab-p{pointer-events:auto} /* capa na frente do botão não deixa o clique passar */
+.lab-f svg{display:block;width:100%;height:auto;overflow:visible}
+/* 29/12/2026: vale também para o tablet em pé (max-aspect-ratio 9/10, já contando as barras do navegador); no JS, a mesma regra é `tall` */
+@media (max-width:800px),(max-aspect-ratio:9/10){
+  .lab-title{font-size:calc((100vw - 40px) * .1645);color:#5c5c5c} /* de margem a margem, 3:1 sobre o preto */
+  .lab-txt{max-width:330px}
+  .lab-files{grid-template-columns:repeat(2,1fr)}
+  .lab-more{align-self:stretch}
+  .lab-more .pill{display:flex;justify-content:space-between}
+  /* celular: a tela é pequena para peças espalhadas (lá esta seção nem existe no celular). Título e texto no alto, botão
+     embaixo e, entre os dois, uma capa grande por vez: a seguinte sobe com a rolagem e pousa sobre a pilha, torta como
+     papel na mesa. Sem trava. --lc-h (altura da capa) e --lc-t (topo dela) vêm do JS, do espaço que sobra na tela. */
+  .lab-pin .lab-track{height:calc(100svh + 5.35 * 46svh)}
+  .lab-pin .lab-stage{z-index:3;padding-top:16px;padding-bottom:84px;pointer-events:none}
+  .lab-pin .lab-txt{max-width:none;margin-top:8px;font-size:15px;line-height:1.5}
+  .lab-pin .lab-more{margin-top:calc(var(--lc-h,360px) + 48px);pointer-events:auto}
+  .lab-pin .lab-files{position:sticky;inset:auto;top:0;height:100svh;margin-top:-100svh;overflow:hidden}
+  .lab-pin .lab-p{left:50%;top:var(--lc-t,150px);width:calc(var(--lc-h,360px) * .75);margin-left:calc(var(--lc-h,360px) * -.375)}
+  .lab-pin .lab-p img{box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .lab-pin .lab-p.extra{display:none}   /* seis capas no celular: o percurso fica curto */
+  .lab-pin .lab-f{display:none}
+  .lab-pin .lab-f.m1,.lab-pin .lab-f.m2{display:block;width:calc(var(--lc-h,360px) * .2)}
+  .lab-pin .lab-f.m1{left:auto;right:calc(50% - var(--lc-h,360px) * .47);top:calc(var(--lc-t,150px) - var(--lc-h,360px) * .07)}
+  .lab-pin .lab-f.m2{left:calc(50% - var(--lc-h,360px) * .47);top:calc(var(--lc-t,150px) + var(--lc-h,360px) * .88);z-index:2}
+}
+/* tablet em pé: título nas margens das outras seções, texto no tamanho de apoio e botão no tamanho dele */
+@media (min-width:601px) and (max-width:800px),(min-width:601px) and (max-aspect-ratio:9/10){
+  .lab-title{font-size:calc((100vw - 2 * var(--gutter)) * .1645)}
+  .lab-pin .lab-txt{max-width:460px;font-size:var(--lead)} /* duas linhas: a pasta da direita não cobre a frase */
+  .lab-more{align-self:center}
+  .lab-more .pill{display:inline-flex}
+}
+
+/* ---------- 7 serviços · mesma sanfona do Projetos (classes .pp-*, 3 linhas) (26/11/2026) ----------
+   Antes: espelho do "Skillset" do Pamidor (5 colunas + capa que seguia o cursor), guardado em .preview.
+   harmonia: Laboratório → título e fim da lista → Contato medem 28,4svh (193 px em 1360 × 680),
+   como Hero → Sobre → Projetos → Laboratório. --lab-tail é o espaço livre sob o botão do Laboratório (JS). */
+.sk.pp{padding-top:clamp(72px,11vw,150px)}
+/* fim da lista → título do Contato (JS): --pp-pb completa o espaço; --pp-mb (negativo) desconta quando o respiro do próprio Contato já passa dele */
+.sk.pp{position:relative;z-index:1;padding-bottom:var(--pp-pb,150px);margin-bottom:var(--pp-mb,0px)}
+/* --lab-tail: espaço livre sob o botão do Laboratório (JS); se for maior que o pedido, Serviços sobe por cima dele */
+.lab-pin .sk.pp{padding-top:0;margin-top:calc(28.4svh - var(--lab-tail,150px))}
+@media (max-width:800px),(max-aspect-ratio:9/10){ .lab-pin .sk.pp{margin-top:calc(96px - var(--lab-tail,150px))} }
+.paper .todo{background:rgba(180,82,10,.14);color:var(--orange-dark)}
+
+/* ---------- 8 contato ----------
+   26/11/2026: o Flávio sai do fundo e entra num retângulo estilizado (retrato 4:5 da pasta "FOTOS FLAVIO",
+   "Retrato Masculino em Gradiente Laranja", em assets/contato-retrato.webp): moldura fina deslocada atrás, com as
+   cruzes da faixa de serviços nos cantos, e uma legenda em mono. Fundo da seção: o preto do site, sem degradê.
+   Entrada (classe .in, JS): a foto sobe como cortina e sai de um zoom, a moldura aparece, as letras do título acendem
+   em cascata, o texto sobe e o botão acende. (A versão com o fundo está em .preview/index-padronizado-contato-fundo-2026-11-26.html.) */
+.ct{position:relative;height:100svh;min-height:560px;padding:0;overflow:hidden;isolation:isolate;--ct-cream:#efeeeb;--ct-off:18px}
+/* retrato: 34% da largura (ainda livre do título) e 58% da altura da tela, à direita, num recorte mais largo que o 4:5
+   ("no desktop ela pode ocupar um pouco mais da largura"); o conjunto (foto + moldura deslocada + legenda, 50 px abaixo
+   da foto) fica centrado na mesma altura do texto e termina acima da faixa fixa de serviços */
+.ct-card{margin:0;position:absolute;z-index:2;right:calc(var(--gutter) + var(--ct-off));top:50%;width:min(34vw,620px);transform:translateY(calc(-50% - 25px))}
+.ct-frame{position:absolute;inset:0;transform:translate(var(--ct-off),var(--ct-off));border:1px solid rgba(239,238,235,.22);opacity:0;transition:opacity .8s ease .5s}
+.ct-frame i{position:absolute;width:13px;height:13px;margin:-7px 0 0 -7px}
+.ct-frame i:before,.ct-frame i:after{content:"";position:absolute;background:rgba(239,238,235,.7)}
+.ct-frame i:before{left:6px;top:0;width:1px;height:13px}
+.ct-frame i:after{left:0;top:6px;width:13px;height:1px}
+.ct-frame i:nth-child(1){left:0;top:0}.ct-frame i:nth-child(2){left:100%;top:0}
+.ct-frame i:nth-child(3){left:0;top:100%}.ct-frame i:nth-child(4){left:100%;top:100%}
+.ct-pic{position:relative;height:min(58svh,560px);overflow:hidden;border-radius:var(--r);background:#1a1a1a;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.ct-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.ct-cap{position:absolute;right:calc(-1 * var(--ct-off));top:calc(100% + var(--ct-off) + 14px);text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .8s ease .7s}
+.ct.in .ct-pic{clip-path:inset(0 0 0 0)}
+.ct.in .ct-pic img{transform:none}
+.ct.in .ct-frame,.ct.in .ct-cap{opacity:1}
+.ct-copy{position:absolute;z-index:4;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(62vw,980px)}
+.ct .ct-title{font:400 clamp(40px,5.6vw,100px)/1 Poppins,Arial,sans-serif;letter-spacing:-.05em}
+.ct-title .ln{display:block;width:max-content;white-space:nowrap}
+.ct-title [data-c]{color:rgba(240,238,233,.12)}
+.ct-title [data-c][data-lit]{animation:ct-lit .55s ease both}
+.ct-title .acc [data-c]{font-weight:600}
+.ct-title .acc [data-c][data-lit]{animation-name:ct-lit-acc}
+@keyframes ct-lit{0%{color:rgba(240,238,233,.12);text-shadow:none}25%{color:#ffd2ad;text-shadow:0 0 24px rgba(245,114,14,.9)}60%{color:var(--orange)}100%{color:var(--ct-cream);text-shadow:none}}
+@keyframes ct-lit-acc{0%{color:rgba(240,238,233,.12)}25%{color:#ffd2ad;text-shadow:0 0 30px rgba(245,114,14,1)}100%{color:var(--orange);text-shadow:0 0 0 transparent}}
+.ct-lead{max-width:30ch;margin-top:clamp(20px,2.4vw,32px);font-size:var(--lead);line-height:1.5;color:#cfccc6;text-wrap:balance}
+.ct-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(24px,3vw,40px)}
+/* entrada: apoio e botão sobem quando a seção chega */
+.ct-lead,.ct-act{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s var(--ease)}
+.ct.in .ct-lead,.ct.in .ct-act{opacity:1;transform:none}
+.ct.in .ct-lead{transition-delay:.6s}
+.ct.in .ct-act{transition-delay:.75s}
+/* botão: entra com o contorno e acende (preenchimento laranja da esquerda para a direita) */
+.ct-cta{position:relative;display:inline-flex;align-items:center;gap:16px;min-height:58px;padding:8px 8px 8px 24px;border-radius:999px;border:1px solid rgba(245,114,14,.7);color:var(--ct-cream);font:500 15px/1 Poppins,Arial,sans-serif;white-space:nowrap;overflow:hidden;isolation:isolate;
+  background:linear-gradient(var(--orange),var(--orange)) no-repeat 0 0/0 100%;transition:color .25s ease,box-shadow .4s ease,background-size .7s var(--ease)}
+.ct-cta.on{background-size:100% 100%;color:var(--black);box-shadow:0 0 0 0 rgba(245,114,14,.6),0 8px 24px rgba(245,114,14,.16);animation:ct-pulse 2.4s ease-out 0s infinite}
+.ct.in .ct-cta.on{transition-delay:1s}
+@keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(245,114,14,.38),0 8px 24px rgba(245,114,14,.16)}70%{box-shadow:0 0 0 12px rgba(245,114,14,0),0 8px 24px rgba(245,114,14,.16)}100%{box-shadow:0 0 0 0 rgba(245,114,14,0),0 8px 24px rgba(245,114,14,.16)}}
+.ct-cta .arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#101111;color:#fff;transition:transform .45s var(--ease)}
+.ct-cta .arrow svg{width:20px;height:20px}
+@media (hover:hover) and (pointer:fine){.ct-cta.on:hover .arrow{transform:translateX(4px) rotate(-45deg)}}
+/* celular e telas em pé (21/11/2026, "o layout do mobile não tá bem organizado"): empilhado, sem sobreposição.
+   A foto vertical fica no alto, com o rosto e as mãos, e termina num degradê para o preto; o título, o apoio e o
+   botão vêm embaixo, no preto. A seção tem a altura do conteúdo, com respiro no pé para a faixa fixa de serviços. */
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  .ct{height:auto;min-height:0;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));--ct-off:10px}
+  /* quase a largura toda ("no mobile quase toda a largura"): 12 px de cada lado, contando a moldura deslocada */
+  .ct-card{position:relative;right:auto;top:auto;transform:none;margin-left:12px;width:min(calc(100vw - 24px - var(--ct-off)),calc(60svh * .8))}
+  .ct-pic{height:auto;aspect-ratio:4/5}
+  .ct-pic img{object-position:50% 0}
+  .ct-cap{right:auto;left:0;text-align:left;font-size:clamp(10px,2.8vw,12px);letter-spacing:.04em}
+  .ct-copy{position:relative;left:auto;top:auto;width:auto;margin-top:calc(var(--ct-off) + 56px);padding:0 20px;transform:none} /* abaixo da legenda */
+  .ct .ct-title{font-size:calc((100vw - 40px) / 9)} /* "merece presença." cabe numa linha */
+  .ct-lead{margin-top:18px}
+  .ct-act{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .ct-cta{justify-content:space-between}
+  .sk{padding-bottom:clamp(72px,11vw,150px)} /* última régua de Serviços → foto = o mesmo padding das outras seções; o rosto fica a cerca de 96 px, como Laboratório → Serviços */
+}
+/* tablet em pé (29/12/2026): foto, título e botão nas mesmas margens das outras seções; a foto vai de uma margem à outra */
+@media (min-width:601px) and (max-width:760px),(min-width:601px) and (max-aspect-ratio:9/10){
+  .ct-card{margin-left:var(--gutter);width:calc(100vw - 2 * var(--gutter) - var(--ct-off))}
+  .ct-pic{aspect-ratio:auto;height:min(58svh,calc((100vw - 2 * var(--gutter)) * 1.1))}
+  .ct-copy{padding:0 var(--gutter)}
+  .ct .ct-title{font-size:calc((100vw - 2 * var(--gutter)) / 9)}
+  .ct-act{align-items:flex-start}
+}
+/* celular bem estreito (320 px): a legenda inteira cabe na tela */
+@media (max-width:350px){ .ct-cap{font-size:9.6px;letter-spacing:0} }
+/* movimento reduzido: tudo já no estado final */
+@media (prefers-reduced-motion:reduce){
+  .ct-pic,.ct-pic img,.ct-frame,.ct-cap,.ct-lead,.ct-act{transition:none}
+  .ct-pic{clip-path:none}.ct-pic img{transform:none}.ct-frame,.ct-cap{opacity:1}
+  .ct-title [data-c][data-lit]{animation:none;color:var(--ct-cream)}
+  .ct-title .acc [data-c][data-lit]{color:var(--orange)}
+  .ct-cta.on{animation:none;transition:none}
+}
+
+/* ---------- 9 rodapé ---------- */
+/* o pé acompanha a altura do degradê da faixa fixa (body:after), que cresce com a largura: os links nunca passam por baixo dela */
+footer{padding:clamp(56px,8vw,110px) var(--gutter) max(clamp(100px,8vw,130px),calc(100vw * 101 / 1672 + 40px));border-top:1px solid var(--border);overflow:hidden}
+.giant{font-family:'Poppins';font-weight:800;font-size:9.6vw;line-height:.9;letter-spacing:-.04em;white-space:nowrap;margin-left:-.04em;color:#ede8df}
+.giant span{font-weight:300}
+.f-phrase{font-family:'Poppins';font-weight:600;font-size:clamp(13px,1.5vw,20px);letter-spacing:.16em;margin-top:clamp(14px,2vw,26px);color:var(--orange)}
+.f-end{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,80px);font-size:14px;color:var(--muted)}
+.f-end>span{text-wrap:balance}
+.f-end a{color:var(--white);font-weight:500}
+.f-end a:hover{color:var(--orange)}
+.f-social{display:flex;flex-wrap:wrap;gap:8px 22px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:760px){
+  body{font-size:16px}
+  .burger{display:block;position:relative;z-index:2}
+  .nav{position:fixed;inset:0;background:var(--black);flex-direction:column;justify-content:center;gap:10px;padding:0 var(--gutter);font-weight:800;font-size:44px;letter-spacing:-.03em;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .nav.open{opacity:1;visibility:visible}
+  .top .sig{position:relative;z-index:2}
+  .giant{font-size:9.9vw}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pre{display:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .js .hero .rv{transition-delay:0s}
+  .js .hero-fig{opacity:1;transition:none}
+  .js .hero-arc path{stroke-dashoffset:0;transition:none}
+  .mq-track{animation:none}
+  .cur{display:none}
+  [data-hw] .c{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 0 · ABERTURA -->
+<div class="pre" aria-hidden="true">
+  <div class="pre-half t"><div class="pre-scene">
+    <span class="pre-corner l">©2026</span><span class="pre-corner r">Goiânia, GO</span>
+    <div class="pre-name"><span class="w">FLÁVIO</span><span class="w acc">MAGALHÃES</span></div>
+    <div class="pre-foot"><span class="pre-track"><i></i></span><span class="pre-count"><span class="n">0</span><small>%</small></span></div>
+  </div></div>
+  <div class="pre-half b"><div class="pre-scene">
+    <span class="pre-corner l">©2026</span><span class="pre-corner r">Goiânia, GO</span>
+    <div class="pre-name"><span class="w">FLÁVIO</span><span class="w acc">MAGALHÃES</span></div>
+    <div class="pre-foot"><span class="pre-track"><i></i></span><span class="pre-count"><span class="n">0</span><small>%</small></span></div>
+  </div></div>
+  <div class="pre-cut"></div>
+</div>
+
+<!-- 1 · TOPO -->
+<header class="top" id="top">
+  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Seções">
+    <a href="#projetos" data-hw>Projetos</a>
+    <a href="#laboratorio" data-hw>Laboratório</a>
+    <a href="#servicos" data-hw>Serviços</a>
+    <a href="#contato" data-hw>Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 2 · HERO -->
+<section class="hero" id="inicio">
+ <div class="hero-in">
+  <div class="kicker rv">Social media designer <i></i> Goiânia</div>
+  <div class="hero-stage">
+    <h1 aria-label="Flávio Magalhães"><span class="hero-big rv" style="--i:1" aria-hidden="true"><span class="letter-f">F</span><span class="letter-l">L</span><span class="letter-a">A</span><span class="letter-v">V</span><span class="letter-i">I</span><span class="letter-o">O</span></span></h1>
+    <svg class="hero-arc" viewBox="0 0 1672 941" aria-hidden="true"><path pathLength="1" d="M1170 570 C 1232 524, 1312 497, 1386 497 C 1502 497, 1576 562, 1566 652 C 1558 722, 1530 782, 1500 830"/></svg>
+    <picture>
+      <!-- no celular, retrato vertical feito para a tela em pé (enviado pelo usuário em 19/11/2026) -->
+      <source media="(max-width:760px)" srcset="assets/flavio-hero-mobile.webp" width="941" height="1670">
+      <img class="hero-fig" src="assets/flavio-hero.webp" fetchpriority="high" width="1672" height="941" alt="Flávio Magalhães de camiseta preta, mão no queixo, olhando para a câmera">
+    </picture>
+    <div class="hero-sub rv" style="--i:2" aria-hidden="true">MAGALHÃES</div>
+  </div>
+  <div class="hero-copy">
+    <p class="rv" style="--i:3">Design que comunica,<br>posiciona e vende.</p>
+    <hr class="rv" style="--i:4">
+    <p class="serif rv" style="--i:5"><em>Critério</em> antes<br><em>da</em> ferramenta.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 · APRESENTAÇÃO -->
+<section class="ab" id="sobre" aria-label="Sobre Flávio Magalhães">
+  <div class="ab-stage">
+    <!-- triângulo da esquerda: <  (ponta para fora, aberto para o texto) -->
+    <div class="ab-col ab-l">
+      <figure class="ab-pic face t"><img src="assets/sobre-foto-jaqueta.webp" alt="Flávio de jaqueta de couro preta em fundo laranja" loading="lazy"></figure>
+      <figure class="ab-pic face m"><img src="assets/sobre-foto-moldura.webp" alt="Flávio enquadrando a câmera com as mãos, em luz laranja" loading="lazy"></figure>
+      <figure class="ab-pic face b"><img src="assets/sobre-foto-relogio.webp" alt="Flávio de braços cruzados com relógio prateado, em fundo preto" loading="lazy"></figure>
+    </div>
+    <!-- triângulo da direita: >  (espelhado) -->
+    <div class="ab-col ab-r">
+      <figure class="ab-pic face t"><img src="assets/sobre-foto-perfil.webp" alt="Flávio de perfil olhando para cima, em fundo laranja avermelhado" loading="lazy"></figure>
+      <figure class="ab-pic face m"><img src="assets/sobre-foto-halo.webp" alt="Flávio de braços cruzados diante de um halo de luz laranja" loading="lazy"></figure>
+      <figure class="ab-pic face b"><img src="assets/sobre-foto-tablet.webp" alt="Flávio segurando um tablet, em fundo preto com brilho laranja" loading="lazy"></figure>
+    </div>
+    <div class="ab-copy">
+      <h2 id="ab-txt">Oi, eu sou o Flávio, designer gráfico e social media desde 2017, com MBA em Social Media. Ajudo criadores e empresas a fortalecer a presença digital com design e estratégia que <span class="accent">posicionam marcas e geram&nbsp;resultados.</span></h2>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CLIENTES & PARCERIAS: fora desta versão até existirem logos reais (ver PLANEJAMENTO.md) -->
+
+<!-- 5 · PROJETOS (vitrine: carrossel lateral, sem trava; espelho de hofstaetterarquitetura.com.br) -->
+<!-- Projetos reais do Behance (behance.net/fllaviodesigner), escolhidos pelo cliente em 17/12/2026. -->
+<section id="projetos" class="pj">
+  <div class="pj-head vt-head"><h2 class="rv">Projetos <span class="o">selecionados</span></h2><div class="vt-ct"><span class="vt-n" aria-live="polite">01 / 05</span><button type="button" class="vt-ar" id="vtPrev" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><button type="button" class="vt-ar" id="vtNext" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div>
+  <div class="vt" tabindex="0" role="group" aria-label="Carrossel de projetos. Use as setas para navegar.">
+    <a class="vt-i" href="https://www.behance.net/gallery/259048861/Design-para-social-media-Rodas-Agricolas" target="_blank" rel="noopener" draggable="false" aria-label="Rodaros: ver o projeto no Behance"><span class="vt-im"><img draggable="false" src="assets/pj-rodaros-1.webp" width="600" height="800" alt="Post da Rodaros: roda de trator no campo" loading="lazy"><img draggable="false" src="assets/pj-rodaros-2.webp" width="600" height="800" alt="Post da Rodaros: colheita de trigo" loading="lazy"></span><span class="vt-c"><span><small>Social media · Rodas agrícolas</small><strong>Rodaros</strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></span></a>
+    <a class="vt-i" href="https://www.behance.net/gallery/259048415/Design-Social-Media-Cosmticos" target="_blank" rel="noopener" draggable="false" aria-label="Agima: ver o projeto no Behance"><span class="vt-im"><img draggable="false" src="assets/pj-agima-1.webp" width="600" height="800" alt="Post da Agima: mousse para cabelos cacheados" loading="lazy"><img draggable="false" src="assets/pj-agima-2.webp" width="600" height="800" alt="Post da Agima: linha de sprays" loading="lazy"></span><span class="vt-c"><span><small>Social media · Cosméticos</small><strong>Agima</strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></span></a>
+    <a class="vt-i" href="https://www.behance.net/gallery/229418689/Design-para-social-Media" target="_blank" rel="noopener" draggable="false" aria-label="We Digital: ver o projeto no Behance"><span class="vt-im"><img draggable="false" src="assets/pj-we-digital-1.webp" width="720" height="960" alt="Post da We Digital sobre contar histórias" loading="lazy"><img draggable="false" src="assets/pj-we-digital-2.webp" width="720" height="960" alt="Post da We Digital sobre tempo perdido" loading="lazy"></span><span class="vt-c"><span><small>Social media · Agência digital</small><strong>We Digital</strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></span></a>
+    <a class="vt-i" href="https://www.behance.net/gallery/152594651/Designer-para-Social-Media-IGREJA" target="_blank" rel="noopener" draggable="false" aria-label="Luiz Silva: ver o projeto no Behance"><span class="vt-im"><img draggable="false" src="assets/pj-luiz-silva-1.webp" width="600" height="800" alt="Capa de carrossel de Luiz Silva: por onde começar a ler a Bíblia" loading="lazy"><img draggable="false" src="assets/pj-luiz-silva-2.webp" width="600" height="800" alt="Capa de carrossel de Luiz Silva sobre profecia" loading="lazy"></span><span class="vt-c"><span><small>Social media · Igreja</small><strong>Luiz Silva</strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></span></a>
+    <a class="vt-i" href="https://www.behance.net/gallery/222501757/Identidade-Visual-Odontologia" target="_blank" rel="noopener" draggable="false" aria-label="Dr. Rafael Maia: ver o projeto no Behance"><span class="vt-im"><img draggable="false" src="assets/pj-rafael-maia-1.webp" width="600" height="800" alt="Símbolo do Dr. Rafael Maia: letra R com um sorriso" loading="lazy"><img draggable="false" src="assets/pj-rafael-maia-2.webp" width="600" height="800" alt="Logo do Dr. Rafael Maia em fundo azul-marinho" loading="lazy"></span><span class="vt-c"><span><small>Identidade visual · Odontologia</small><strong>Dr. Rafael Maia</strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></span></a>
+  </div>
+</section>
+
+<!-- 6 · LABORATÓRIO -->
+<!-- espelho do "Visual Archive" de prathamfolio.com: título preso, capas e pastas sobem por cima -->
+<section class="lab" id="laboratorio">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="pastaF" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D4570A"/><stop offset=".45" stop-color="#F5720E"/><stop offset="1" stop-color="#FFC08A"/></linearGradient>
+      <linearGradient id="pastaT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C24E06"/><stop offset="1" stop-color="#7E3000"/></linearGradient>
+      <symbol id="pasta" viewBox="0 0 120 100">
+        <path fill="url(#pastaT)" d="M12 20q0-10 10-10h23q5 0 8 4l5 6q2 3 6 3h34q10 0 10 10v46q0 10-10 10H22q-10 0-10-10z"/>
+        <path fill="#F0F0F0" d="M20 31q0-4 4-4h72q4 0 4 4v30H20z"/>
+        <path fill="url(#pastaF)" d="M5 46q-1-10 9-10h92q10 0 9 10l-4 37q-1 10-11 10H20q-10 0-11-10z"/>
+        <path fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2" d="M6 45q0-8 8-8h92q8 0 8 8"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="lab-track">
+    <div class="lab-stage">
+      <h2 class="lab-title rv">O Laboratório</h2>
+      <p class="lab-txt rv" style="--i:1">Cada capa vira uma cena, e eu faço todos os papéis. A IA produz; a direção é minha.</p>
+      <!-- leva ao WhatsApp com mensagem pronta (CONFIG.whatsapp); sem número, leva à seção de contato -->
+      <div class="lab-more"><a class="pill cta" data-hw data-wa="Oi, Flávio! Vi o Laboratório no seu site e quero conversar sobre um projeto para a minha marca." href="#contato">Quero um projeto assim <i>›</i></a></div>
+    </div>
+    <!-- --x/--y/--w: coluna (%), altura (svh) e largura no computador; data-s: velocidade (px). No celular as capas empilham (JS); .extra fica só no computador -->
+    <div class="lab-files">
+      <figure class="lab-p" data-s="70" style="--x:7;--y:82;--w:23"><img src="assets/lab-pastel.webp" width="720" height="960" alt="Capa: Pastel fica pronto em 3 minutos. E o seu design?" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p" data-s="110" style="--x:57;--y:104;--w:26"><img src="assets/lab-karate.webp" width="720" height="960" alt="Capa com o Flávio de kimono dando um chute: você acha que a IA serve só para gerar imagens bonitas?" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p extra" data-s="40" style="--x:31;--y:138;--w:18"><img src="assets/lab-escritorio.webp" width="720" height="960" alt="Capa com o Flávio de boina ao telefone: como eu toco vários projetos ao mesmo tempo sem virar refém do caos" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p" data-s="80" style="--x:74;--y:156;--w:20"><img src="assets/lab-clientes.webp" width="720" height="960" alt="Capa: seu perfil pode estar perdendo clientes sem você perceber" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p" data-s="110" style="--x:8;--y:180;--w:26"><img src="assets/lab-spotify.webp" width="720" height="960" alt="Capa sobre a identidade do Spotify: a logo que fez todo mundo discutir" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p" data-s="40" style="--x:50;--y:204;--w:18"><img src="assets/lab-starbucks.webp" width="720" height="960" alt="Capa: Starbucks não vende café. E você também não deveria vender só post" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p" data-s="90" style="--x:72;--y:230;--w:23"><img src="assets/lab-claude.webp" width="720" height="960" alt="Capa: até descobrir que o Claude faz isso por mim em 10 minutos" loading="lazy" decoding="async"></figure>
+      <figure class="lab-p extra" data-s="60" style="--x:22;--y:246;--w:22"><img src="assets/lab-academia.webp" width="720" height="960" alt="Capa com o Flávio na academia: seu problema não é o marketing, é que sua marca ainda não sabe quem ela é" loading="lazy" decoding="async"></figure>
+      <div class="lab-f m1" aria-hidden="true" data-s="150" data-r="24" style="--x:82;--y:92;--w:9"><svg viewBox="0 0 120 100"><use href="#pasta"/></svg></div>
+      <div class="lab-f m2" aria-hidden="true" data-s="170" data-r="-28" style="--x:4;--y:148;--w:12"><svg viewBox="0 0 120 100"><use href="#pasta"/></svg></div>
+      <div class="lab-f" aria-hidden="true" data-s="130" data-r="22" style="--x:41;--y:188;--w:8"><svg viewBox="0 0 120 100"><use href="#pasta"/></svg></div>
+      <div class="lab-f" aria-hidden="true" data-s="150" data-r="-20" style="--x:86;--y:206;--w:10"><svg viewBox="0 0 120 100"><use href="#pasta"/></svg></div>
+      <div class="lab-f" aria-hidden="true" data-s="170" data-r="26" style="--x:46;--y:262;--w:11"><svg viewBox="0 0 120 100"><use href="#pasta"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · SERVIÇOS (a mesma sanfona do Projetos: cada gesto abre o serviço seguinte) -->
+<!-- data-wa: mensagem pronta do WhatsApp (o link vem do CONFIG.whatsapp); o grupo do Telegram foi informado pelo Flávio (doc "Quem sou", 18/11/2026) -->
+<section class="pp sk" id="servicos" style="--n:3">
+  <div class="pp-head">
+    <h2 class="rv">O que eu <span class="o">faço</span></h2>
+  </div>
+  <div class="pp-stage">
+    <ul class="pp-list">
+      <li class="pp-item on">
+        <div class="pp-a"><div class="pp-grid">
+          <div class="pp-l">
+            <div class="pp-row"><h3 class="pp-nm" data-hw>Design para Social Media</h3><a class="pp-btn" href="#contato" data-wa="Oi, Flávio! Vi seu site e quero conversar sobre design para as redes sociais da minha marca." data-hw>Pedir orçamento <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><g transform="translate(1.9 3.056) scale(0.40966)"><path d="M23.1099 10.9188C19.5082 8.73064 14.2988 4.0372 13.5814 0.0155222L15.9065 3.2973e-06C17.9701 4.66018 24.0697 10.0675 29.7806 10.9898L29.759 13.0893C24.3025 14.0138 17.8165 19.4278 15.9857 24.1101L13.6701 24.1367C13.9005 20.39 19.7218 15.2819 23.0571 13.1913L0.00959874 13.1691L5.90407e-07 10.9388L23.1099 10.9188Z"/></g></svg></a></div>
+            <dl class="pp-dl" aria-hidden="true"><div><dt>Entrega</dt><dd>Artes para posts</dd></div><div><dt>Foco</dt><dd>Chamar a atenção</dd></div><div><dt>Resultado</dt><dd>Profissionalismo em cada post</dd></div></dl>
+          </div>
+          <div class="pp-c"><div><a class="pp-cover" href="#contato" data-wa="Oi, Flávio! Vi seu site e quero conversar sobre design para as redes sociais da minha marca." aria-label="Design para Social Media: Pedir orçamento"><img src="assets/servico-design.webp" width="960" height="640" alt="Flávio com peças de social media" loading="lazy"><span class="pp-over" aria-hidden="true"><span class="pp-chips"><span>Design para Social Media</span><span>Artes para posts</span></span></span></a></div></div>
+        </div></div>
+        <div class="pp-hr" aria-hidden="true"></div>
+      </li>
+      <li class="pp-item">
+        <div class="pp-a"><div class="pp-grid">
+          <div class="pp-l">
+            <div class="pp-row"><h3 class="pp-nm" data-hw>Social Media</h3><a class="pp-btn" href="#contato" data-wa="Oi, Flávio! Vi seu site e quero conversar sobre a gestão das redes sociais da minha marca." data-hw>Pedir orçamento <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><g transform="translate(1.9 3.056) scale(0.40966)"><path d="M23.1099 10.9188C19.5082 8.73064 14.2988 4.0372 13.5814 0.0155222L15.9065 3.2973e-06C17.9701 4.66018 24.0697 10.0675 29.7806 10.9898L29.759 13.0893C24.3025 14.0138 17.8165 19.4278 15.9857 24.1101L13.6701 24.1367C13.9005 20.39 19.7218 15.2819 23.0571 13.1913L0.00959874 13.1691L5.90407e-07 10.9388L23.1099 10.9188Z"/></g></svg></a></div>
+            <dl class="pp-dl" aria-hidden="true"><div><dt>Entrega</dt><dd>Planejamento, criação e gestão</dd></div><div><dt>Foco</dt><dd>Posicionamento</dd></div><div><dt>Resultado</dt><dd>Gerar negócios</dd></div></dl>
+          </div>
+          <div class="pp-c"><div><a class="pp-cover" href="#contato" data-wa="Oi, Flávio! Vi seu site e quero conversar sobre a gestão das redes sociais da minha marca." aria-label="Social Media: Pedir orçamento"><img src="assets/servico-estrategia.webp" width="960" height="640" alt="Flávio planejando o conteúdo das redes" loading="lazy"><span class="pp-over" aria-hidden="true"><span class="pp-chips"><span>Social Media</span><span>Planejamento, criação e gestão</span></span></span></a></div></div>
+        </div></div>
+        <div class="pp-hr" aria-hidden="true"></div>
+      </li>
+      <li class="pp-item">
+        <div class="pp-a"><div class="pp-grid">
+          <div class="pp-l">
+            <div class="pp-row"><h3 class="pp-nm" data-hw>Grupo no Telegram</h3><a class="pp-btn" href="https://t.me/brabodesigner" target="_blank" rel="noopener" data-hw>Entrar no grupo <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><g transform="translate(1.9 3.056) scale(0.40966)"><path d="M23.1099 10.9188C19.5082 8.73064 14.2988 4.0372 13.5814 0.0155222L15.9065 3.2973e-06C17.9701 4.66018 24.0697 10.0675 29.7806 10.9898L29.759 13.0893C24.3025 14.0138 17.8165 19.4278 15.9857 24.1101L13.6701 24.1367C13.9005 20.39 19.7218 15.2819 23.0571 13.1913L0.00959874 13.1691L5.90407e-07 10.9388L23.1099 10.9188Z"/></g></svg></a></div>
+            <dl class="pp-dl" aria-hidden="true"><div><dt>Entrega</dt><dd>Comunidade exclusiva</dd></div><div><dt>Foco</dt><dd>Referências e tendências</dd></div><div><dt>Tema</dt><dd>Design e social media</dd></div></dl>
+          </div>
+          <div class="pp-c"><div><a class="pp-cover" href="https://t.me/brabodesigner" target="_blank" rel="noopener" aria-label="Grupo no Telegram: Entrar no grupo"><img src="assets/servico-comunidade.webp" width="960" height="640" alt="Flávio com a comunidade no Telegram" loading="lazy"><span class="pp-over" aria-hidden="true"><span class="pp-chips"><span>Grupo no Telegram</span><span>Comunidade exclusiva</span></span></span></a></div></div>
+        </div></div>
+        <div class="pp-hr" aria-hidden="true"></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8 · CONTATO -->
+<section class="ct" id="contato" aria-labelledby="ct-title">
+  <figure class="ct-card">
+    <div class="ct-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="ct-pic face"><img src="assets/contato-retrato.webp" width="900" height="1125" alt="Flávio Magalhães sorrindo, de mãos juntas, em fundo laranja" loading="lazy" decoding="async"></div>
+    <figcaption class="ct-cap">Flávio Magalhães · Social media designer · Goiânia</figcaption>
+  </figure>
+  <div class="ct-copy">
+    <h2 class="ct-title" id="ct-title" aria-label="Sua marca merece presença."><span class="ln" aria-hidden="true">Sua marca</span><span class="ln" aria-hidden="true"><span class="w">merece </span><span class="w acc">presença.</span></span></h2>
+    <p class="ct-lead">Um projeto em mente? Vamos conversar sobre o próximo passo da sua marca.</p>
+    <div class="ct-act">
+      <a class="ct-cta" id="ctWa" href="#contato" data-wa="Oi, Flávio! Tenho um projeto em mente e gostaria de conversar sobre a presença visual da minha marca.">Chamar no WhatsApp<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FAIXA FIXA DE SERVIÇOS (fica no rodapé da tela em todas as seções) -->
+<div class="hero-ticks rv" aria-hidden="true"></div>
+<ul class="hero-bar rv" aria-label="Serviços">
+  <li class="cross" aria-hidden="true" style="--ci:0"><i></i></li><li class="service">Social Media</li>
+  <li class="cross" aria-hidden="true" style="--ci:1"><i></i></li><li class="service">Direção de Arte</li>
+  <li class="cross" aria-hidden="true" style="--ci:2"><i></i></li><li class="service">Branding</li>
+  <li class="cross" aria-hidden="true" style="--ci:3"><i></i></li>
+</ul>
+
+<!-- 9 · RODAPÉ -->
+<footer>
+  <div class="giant" aria-label="Flávio Magalhães"><span>FLÁVIO</span> MAGALHÃES</div>
+  <p class="f-phrase">ENTRE O CRITÉRIO E A FERRAMENTA.</p>
+  <div class="f-end">
+    <span class="f-social">
+      <a href="https://www.instagram.com/fllaviodesigner" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.behance.net/fllaviodesigner" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/fllaviodesigner" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.tiktok.com/@fllaviodesigner" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@fllaviodesigner" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.threads.com/@fllaviodesigner" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.facebook.com/fllaviodesigner" target="_blank" rel="noopener">Facebook</a>
+    </span>
+    <span>© 2026 Flávio Magalhães · Design de verdade tem processo.</span>
+  </div>
+</footer>
+
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
+
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+<script>
+/* ===== Preencha aqui quando os dados forem confirmados =====
+   whatsapp: só números com DDI e DDD, ex.: '5562999999999'.
+   Com o número preenchido, as chamadas abrem o WhatsApp com a mensagem pronta.
+   Sem ele, o contato oferece o direct real do Instagram como alternativa. */
+var CONFIG = { whatsapp: '5562981669400', instagram: 'fllaviodesigner' }; // (62) 98166-9400, doc "Quem sou" de 18/11/2026
+
+(function(){
+  var $ = function(s, c){ return (c||document).querySelector(s) };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)) };
+  var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var tall = window.matchMedia('(max-aspect-ratio:9/10)');   // tela em pé: Laboratório e Contato empilhados, como no CSS
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)) };
+
+  // divide o texto em letras; o leitor de tela continua lendo a frase inteira
+  function splitChars(el){
+    var i = 0, out = [];
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3){
+          if (!n.textContent.trim()) return;
+          var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = n.textContent;
+          var vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+          n.textContent.split('').forEach(function(ch){
+            if (/\s/.test(ch)){ vis.appendChild(document.createTextNode(ch)); return }
+            var s = document.createElement('span'); s.className = 'c'; s.textContent = ch; s.style.setProperty('--hwi', i++);
+            vis.appendChild(s); out.push(s);
+          });
+          var f = document.createDocumentFragment(); f.appendChild(sr); f.appendChild(vis);
+          node.replaceChild(f, n);
+        } else if (n.nodeType === 1 && !n.classList.contains('todo') && !n.classList.contains('sr')) walk(n);
+      });
+    })(el);
+    return out;
+  }
+
+  // abertura (versão A): o nome acende com o contador; no 100, a linha corta e o obturador abre.
+  // Linha do tempo: contador 1,5 s → corte em +0,38 s → abre em +0,76 s (0,95 s) → some.
+  // A entrada da Hero está atrasada pelo mesmo tanto (--pre-d no :root).
+  var pre = $('.pre');
+  if (pre && !reduced){
+    var preScenes = $$('.pre-scene', pre), preChars = preScenes.map(function(s){
+      $$('.w', s).forEach(function(w){
+        var t = w.textContent; w.textContent = '';
+        Array.from(t).forEach(function(ch){ var c = document.createElement('span'); c.setAttribute('data-c', ''); c.textContent = ch; w.appendChild(c) });
+      });
+      return $$('[data-c]', s);
+    });
+    var preN = preChars[0].length, preLit = 0, preT0 = performance.now(), preEnded = false;
+    var preEnd = function(){
+      if (preEnded) return; preEnded = true;
+      preChars.forEach(function(list){ list.forEach(function(c){ c.setAttribute('data-lit', '') }) });
+      preScenes.forEach(function(s){ $('.n', s).textContent = '100'; s.style.setProperty('--pp', '1') });
+      setTimeout(function(){ pre.classList.add('cutting') }, 380);
+      setTimeout(function(){ pre.classList.add('open') }, 760);
+      setTimeout(function(){ pre.classList.add('gone') }, 1800);
+    };
+    (function preTick(now){
+      var p = Math.min(1, (now - preT0) / 1500), e = 1 - Math.pow(1 - p, 2.2); // rápido no começo, desacelera no fim
+      for (var target = Math.round(e * preN); preLit < target; preLit++) preChars.forEach(function(list){ list[preLit].setAttribute('data-lit', '') });
+      preScenes.forEach(function(s){ $('.n', s).textContent = Math.round(e * 100); s.style.setProperty('--pp', e.toFixed(3)) });
+      if (p < 1) requestAnimationFrame(preTick); else preEnd();
+    })(preT0);
+    setTimeout(preEnd, 3000); // segurança se os quadros pararem (aba em segundo plano)
+  }
+
+  // scroll suave (Lenis); sem ele a página rola normalmente
+  var lenis = null;
+  if (window.Lenis && !reduced){
+    lenis = new Lenis({ lerp: 0.1 });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf) })(performance.now());
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = $(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    setMenu(false);
+    if (lenis) lenis.scrollTo(target, { duration: 1.4 }); else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  // topo
+  var top = $('#top'), nav = $('#nav'), burger = $('.burger');
+  function setMenu(open){
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Fechar' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (lenis){ if (open) lenis.stop(); else lenis.start() }
+  }
+  burger.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')) });
+
+  // onda por caractere no hover
+  $$('[data-hw]').forEach(splitChars);
+
+  // entradas
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) }, {rootMargin:'0px 0px -8% 0px'});
+    $$('.rv').forEach(function(el){ io.observe(el) });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in') }) }
+
+  // apresentação: triângulos de imagens + onda de cor guiada pelo scroll (lógica do pamidordesign.co)
+  var ab = $('#sobre'), abStage = $('.ab-stage', ab), abCols = $$('.ab-col', ab), abPics = $$('.ab-pic', ab), abTxt = $('#ab-txt');
+  /* celular: espaço fixo entre as frases da Hero e as primeiras capas do Sobre. As outras seções
+     usam 168 px; o usuário pediu metade aqui (84 px, 19/11/2026). A fileira de cima fica
+     centralizada na área fixa, então a distância depende da altura da tela; a margem do .ab compensa. */
+  var AB_GAP = 84, heroEl = $('.hero'), heroLast = $('.hero-copy p');
+  var abGap = function(){
+    if (innerWidth > 760){ ab.style.marginTop = ''; return }
+    ab.style.marginTop = '0px';
+    var heroRest = heroEl.getBoundingClientRect().bottom - heroLast.getBoundingClientRect().bottom; // folga da Hero abaixo das frases
+    var colTop = abCols[0].getBoundingClientRect().top - abStage.getBoundingClientRect().top;      // topo da fileira de cima dentro da área fixa
+    ab.style.marginTop = Math.round(AB_GAP - heroRest - colTop) + 'px';
+  };
+  abGap(); window.addEventListener('resize', abGap);
+  if (document.fonts) document.fonts.ready.then(abGap);
+  if (!reduced){
+    var abChars = [], abLit = 0, amx = 0, amy = 0, atx = 0, aty = 0;
+    var seg = function(p, a, b){ return clamp((p - a) / (b - a)) };
+    var ease = function(t){ return 1 - Math.pow(1 - t, 3) };
+    var lerp = function(a, b, t){ return a + (b - a) * t };
+    abTxt.setAttribute('aria-label', abTxt.textContent.replace(/\s+/g, ' ').trim());
+    (function split(el){
+      Array.prototype.slice.call(el.childNodes).forEach(function(n){
+        if (n.nodeType === 3){
+          var f = document.createDocumentFragment();
+          n.nodeValue.split(/([ \t\r\n]+)/).filter(Boolean).forEach(function(part){
+            if (/^[ \t\r\n]+$/.test(part)){ f.appendChild(document.createTextNode(' ')); return } // &nbsp; fica dentro da palavra: as duas não se separam
+            var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            Array.from(part).forEach(function(ch){ var c = document.createElement('span'); c.setAttribute('data-c', ''); c.textContent = ch; abChars.push(c); w.appendChild(c) });
+            f.appendChild(w);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else split(n);
+      });
+    })(abTxt);
+    if (fine) window.addEventListener('pointermove', function(e){ atx = e.clientX / innerWidth - .5; aty = e.clientY / innerHeight - .5 }, {passive:true});
+    var abFrame = function(){
+      var r = ab.getBoundingClientRect(), vh = innerHeight;
+      var p = clamp(-r.top / Math.max(1, ab.offsetHeight - vh));    // progresso do trecho fixo
+      var enter = clamp((vh - r.top) / vh);                          // 0 → 1 enquanto a seção chega
+      amx = lerp(amx, atx, .06); amy = lerp(amy, aty, .06);
+      var banded = innerWidth <= 960 || innerWidth / vh <= 1.25;
+      // os triângulos se formam enquanto o texto acende
+      abStage.style.setProperty('--k', ease(seg(p, .02, .4)).toFixed(4));
+      abCols.forEach(function(col){
+        var drift = banded ? 0 : (.5 - p) * vh * .025;             // flutuação curta, sem invadir o respiro; nas fileiras do celular fica parada para manter a distância do texto
+        col.style.transform = 'translate3d(' + (amx * -10) + 'px,' + (drift + amy * -6) + 'px,0)';
+      });
+      abPics.forEach(function(el, i){
+        var open = ease(seg(enter, .25 + i * .05, .7 + i * .05));    // abre por máscara ao chegar
+        el.style.clipPath = 'inset(' + ((1 - open) * 100) + '% 0 0 0)';
+        var color = seg(p, .1 + i * .08, .45 + i * .08), img = el.firstElementChild;
+        img.style.transform = 'scale(' + lerp(1.18, 1.02, open) + ')';
+        img.style.filter = 'grayscale(' + (1 - color) + ') brightness(' + lerp(.75, 1, color) + ')';
+      });
+      // onda de cor: acende/apaga só a diferença
+      var lit = Math.round(p * abChars.length), i;
+      if (lit > abLit) for (i = abLit; i < lit; i++) abChars[i].setAttribute('data-lit', '');
+      else for (i = abLit - 1; i >= lit; i--) abChars[i].removeAttribute('data-lit');
+      abLit = lit;
+    };
+    (function abLoop(){
+      var r = ab.getBoundingClientRect();
+      if (r.bottom > -50 && r.top < innerHeight + 50) abFrame();
+      requestAnimationFrame(abLoop);
+    })();
+  }
+
+  // carrega e decodifica as imagens de uma seção pouco antes de ela chegar
+  function warm(sec, sel){
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en, ob){
+      if (!en[0].isIntersecting) return;
+      ob.disconnect();
+      $$(sel, sec).forEach(function(im){ im.loading = 'eager'; if (im.decode) im.decode().catch(function(){}) });
+    }, { rootMargin: '120% 0px' }).observe(sec);
+  }
+  // sanfona do "Selected Projects" de pamidordesign.co, usada em Serviços; next() diz quanto falta até o título da seção seguinte
+  function makeAcc(sec, next){
+    var items = $$('.pp-item', sec), list = $('.pp-list', sec), N = items.length, NMAX = 5, on = -1, hover = -1, hoverY = 0, mouse = null;
+    sec.style.setProperty('--n', N);
+    function show(k){ on = k; items.forEach(function(it, i){ it.classList.toggle('on', i === k) }) }
+    function hold(i){ hover = i; hoverY = window.scrollY; if (on !== i) show(i) }
+    function layout(){
+      var SH = window.innerHeight, W = root.clientWidth, desk = W >= 1024, hm = 32;   // celular: título → régua, 32 px como no Pamidor
+      if (desk){
+        // uma unidade só (como o --px da referência). NMAX 5: escala definida quando Projetos usava esta sanfona com
+        // 5 linhas; mantida para Serviços não mudar de tamanho. 90: faixa fixa do pé
+        var u = Math.max(.6, Math.min(W / 1360, 1.2, (SH - 90 - 24) / (294 + (NMAX - 1) * 112)));
+        sec.style.setProperty('--u', u.toFixed(4));
+        hm = 24 * u;   // título → régua da lista: 24 px, como lá
+      }
+      var n = next(desk, SH);
+      sec.style.setProperty('--pp-hm', hm + 'px');
+      sec.style.setProperty('--pp-pb', Math.max(0, n.want - n.pad) + 'px');   // fim da lista → título seguinte
+      sec.style.setProperty('--pp-mb', Math.min(0, n.want - n.pad) + 'px');
+    }
+    function update(){
+      var H = window.innerHeight, k = 0;
+      if (root.clientWidth >= 1024){
+        if (reduced && fine){ if (on < 0) show(0); return }   // movimento reduzido: só o mouse e o teclado trocam
+        if (hover >= 0 && Math.abs(window.scrollY - hoverY) < 60) return;   // a escolha do mouse vale até a pessoa voltar a rolar
+        hover = -1;
+        // a linha muda em três partes iguais, do momento em que a lista chega ao meio da tela até começar a sair por cima
+        var r = list.getBoundingClientRect(), p = clamp((H * .5 - r.top) / (H * .5 + r.height * .25));
+        k = Math.min(N - 1, Math.floor(p * N));
+      } else {
+        // celular: em destaque fica o último item cujo nome já passou de 2/3 da tela, como na referência
+        items.forEach(function(it, i){ if ($('.pp-nm', it).getBoundingClientRect().top < H * .66) k = i });
+      }
+      if (k !== on) show(k);
+    }
+    if (fine){
+      // só movimento de verdade conta: quando as linhas deslizam sob o mouse parado, o navegador também avisa "entrou"
+      list.addEventListener('mousemove', function(e){
+        if (mouse && Math.abs(e.clientX - mouse.x) + Math.abs(e.clientY - mouse.y) <= 8) return;
+        var first = !mouse; mouse = { x: e.clientX, y: e.clientY };
+        if (first) return;
+        var i = items.indexOf(e.target.closest('.pp-item'));
+        if (i >= 0) hold(i);
+      }, { passive: true });
+    }
+    list.addEventListener('focusin', function(e){
+      var i = items.indexOf(e.target.closest('.pp-item'));
+      if (i >= 0 && root.clientWidth >= 1024 && e.target.matches(':focus-visible')) requestAnimationFrame(function(){ hold(i) });
+    });
+    show(0);
+    // capas prontas antes de a seção chegar: decodificar na hora da troca segurava o quadro
+    warm(sec, '.pp-cover img');
+    return { layout: layout, update: update };
+  }
+  // fim da seção → título do Laboratório: 28,4svh no computador, 96 px no celular (como no site)
+  function pjGap(){
+    var h = $('.lab-title'), desk = root.clientWidth >= 1024 && !tall.matches;
+    $('#projetos').style.marginBottom = Math.round((desk ? window.innerHeight * .284 : 96) - h.offsetTop - parseFloat(getComputedStyle(h).fontSize) * .12) + 'px';
+  }
+  // altura livre entre o topo da janela e o degradê da faixa fixa de serviços; o título da seção já rolou
+  function pjRoom(){ return window.innerHeight - parseFloat(getComputedStyle(document.body, '::after').height) - 24 }
+  // vitrine
+  var vt = $('.vt'), vtI = $$('.vt-i', vt), vtN = $('.vt-n'), vtP = $('#vtPrev'), vtX = $('#vtNext'), vtK = 0, vtD = null, vtMoved = false, vtT = 0;
+  function vtMax(){ return vt.scrollWidth - vt.clientWidth }
+  function vtPos(i){ return Math.min(vtMax(), vtI[i].offsetLeft - vtI[0].offsetLeft) }
+  function vtUpd(){
+    var s = vt.scrollLeft, end = s >= vtMax() - 5, best = 0;
+    vtI.forEach(function(c, i){ if (Math.abs(c.offsetLeft - vtI[0].offsetLeft - s) < Math.abs(vtI[best].offsetLeft - vtI[0].offsetLeft - s)) best = i });
+    vtK = end ? vtI.length - 1 : best;
+    vtN.textContent = '0' + (vtK + 1) + ' / 0' + vtI.length; vtP.disabled = s < 5; vtX.disabled = end;
+  }
+  function vtGo(d){
+    var i = vtK + d; if (d < 0 && vtPos(Math.max(0, i)) >= vt.scrollLeft - 5) i--;
+    vt.scrollTo({ left: vtPos(Math.max(0, Math.min(vtI.length - 1, i))), behavior: reduced ? 'auto' : 'smooth' });
+  }
+  vtP.addEventListener('click', function(){ vtGo(-1) }); vtX.addEventListener('click', function(){ vtGo(1) });
+  vt.addEventListener('scroll', vtUpd, { passive: true });
+  vt.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); vtGo(e.key === 'ArrowRight' ? 1 : -1) } });
+  // arrastar com o mouse (no toque, a rolagem lateral é a do próprio aparelho)
+  vt.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' && e.button === 0){ vtD = { x: e.clientX, s: vt.scrollLeft, d: 0 }; vtMoved = false } });
+  window.addEventListener('pointermove', function(e){
+    if (!vtD) return; vtD.d = e.clientX - vtD.x;
+    if (!vtMoved && Math.abs(vtD.d) > 6){ vtMoved = true; clearTimeout(vtT); vt.classList.add('drag') }
+    if (vtMoved) vt.scrollLeft = vtD.s - vtD.d;
+  });
+  window.addEventListener('pointerup', function(){
+    if (!vtD) return; var d = vtD.d; vtD = null; if (!vtMoved) return;
+    var s = vt.scrollLeft, to = d < 0 ? vtI.length - 1 : 0;
+    if (d < 0){ for (var i = 0; i < vtI.length; i++) if (vtPos(i) >= s - 40){ to = i; break } } else { for (var j = vtI.length - 1; j >= 0; j--) if (vtPos(j) <= s + 40){ to = j; break } }
+    vt.scrollTo({ left: vtPos(to), behavior: reduced ? 'auto' : 'smooth' });
+    vtT = setTimeout(function(){ vt.classList.remove('drag'); vtMoved = false }, reduced ? 0 : 600);
+  });
+  vt.addEventListener('click', function(e){ if (vtMoved) e.preventDefault() }, true);
+  function vtLayout(){
+    // o slide inteiro cabe na tela (o título rola, como na referência); no máximo 64% da largura, como na referência
+    if (window.innerWidth > 800) vt.style.setProperty('--w', Math.round(Math.max(420, Math.min(vt.clientWidth * .64, (pjRoom() - 72) * 1.5))) + 'px');
+    vtUpd(); pjGap();
+  }
+  warm($('#projetos'), '.vt img');
+  var accPP = { layout: vtLayout, update: function(){} };
+  // Serviços → Contato: 28,4svh até o título no desktop; no celular, 72 px até a foto (o padding das outras seções)
+  var accSK = makeAcc($('#servicos'), function(desk, SH){
+    if (!desk || tall.matches) return { want: 72, pad: 0 };   // empilhado: a foto vem antes do título
+    var ct = $('#contato'), t = $('#ct-title');
+    return { want: SH * .284, pad: t ? t.getBoundingClientRect().top - ct.getBoundingClientRect().top : 150 };
+  });
+
+  // laboratório: capas e pastas sobem por cima do título preso (parallax curto + desfoque só na entrada e na saída)
+  var labTrack = $('.lab-track'), labStage = $('.lab-stage'), labMore = $('.lab-more'), labTxt = $('.lab-txt'), labPin = false, labMob = false, labD = 0;
+  var labPile = $$('.lab-p:not(.extra)'), LAB_ROT = [-2.5, 2, -1.5, 3, -2, 1.2];   // celular: capas da pilha e a inclinação de cada uma
+  var labEls = $$('.lab-p, .lab-f').map(function(el){
+    return { el: el, img: $('img', el), s: +el.getAttribute('data-s'), r: +el.getAttribute('data-r') || 0, top: 0, h: 0, blur: 0 };
+  });
+  warm($('#laboratorio'), '.lab-p img');
+  function labLayout(){
+    labPin = !reduced && window.innerHeight >= 480;
+    root.classList.toggle('lab-pin', labPin);
+    labMob = labPin && (window.innerWidth <= 800 || tall.matches);
+    labEls.forEach(function(o){ if (o.mob !== labMob){ o.mob = labMob; o.el.style.transform = ''; if (o.img) o.img.style.filter = ''; o.blur = 0 } });
+    if (labMob){
+      // a capa ocupa o que sobra entre o texto e o botão (24 px de cada lado), até 80% da largura
+      var SH = labStage.clientHeight, used = 16 + $('.lab-title').offsetHeight + 8 + labTxt.offsetHeight + 48 + labMore.offsetHeight + 84;
+      var ch = Math.round(Math.max(200, Math.min(SH - used, root.clientWidth * .8 * 4 / 3)));
+      labTrack.style.setProperty('--lc-h', ch + 'px');
+      labTrack.style.setProperty('--lc-t', (labTxt.offsetTop + labTxt.offsetHeight + 24) + 'px');
+      labD = SH - labTxt.offsetTop - labTxt.offsetHeight + 20;   // distância até abaixo da tela
+    }
+    root.style.setProperty('--lab-tail', (labStage.clientHeight - labMore.offsetTop - labMore.offsetHeight) + 'px');
+    labEls.forEach(function(o){
+      if (!labPin){ o.el.style.transform = ''; if (o.img) o.img.style.filter = ''; o.blur = 0; return }
+      o.el.style.visibility = '';
+      o.top = o.el.offsetTop; o.h = o.el.offsetHeight;
+    });
+  }
+  // celular: a capa da vez sobe, desacelera e pousa; as de baixo recuam um pouco
+  function labStack(top){
+    var v = clamp(-top / Math.max(1, labTrack.offsetHeight - labStage.clientHeight)) * (labPile.length - 1 + .35);
+    labPile.forEach(function(el, i){
+      var q = i ? clamp((v - i + 1 - .12) / .88) : 1, land = 1 - Math.pow(1 - q, 2), deep = Math.min(3, Math.max(0, v - i));
+      el.style.visibility = q ? 'visible' : 'hidden';
+      el.style.transform = 'translate3d(0,' + ((1 - land) * labD - deep * 5).toFixed(1) + 'px,0) rotate(' + (LAB_ROT[i % 6] + (1 - land) * (i % 2 ? 9 : -9)).toFixed(2) + 'deg) scale(' + (1 - deep * .02).toFixed(3) + ')';
+    });
+    labEls.forEach(function(o){ if (o.r) o.el.style.transform = 'rotate(' + (o.r * .6 - v * o.r * .22).toFixed(2) + 'deg)' });
+  }
+  function labFrame(top){
+    if (labMob) return labStack(top);
+    var H = window.innerHeight, k = Math.min(1, H / 680) * (window.innerWidth <= 800 ? .6 : 1);
+    labEls.forEach(function(o){
+      // t: 1 entrando por baixo, 0 no centro da tela, −1 saindo por cima
+      var t = (top + o.top + o.h / 2 - H / 2) / ((H + o.h) / 2);
+      if (t > 1.5 || t < -1.5) return;
+      o.el.style.transform = 'translate3d(0,' + (t * o.s * k).toFixed(1) + 'px,0)' + (o.r ? ' rotate(' + (o.r * t * 1.6 - o.r * .3).toFixed(2) + 'deg) scale(' + (1.12 - Math.abs(t) * .2).toFixed(3) + ')' : '');
+      if (!o.img) return;
+      var b = Math.round(clamp((Math.abs(t) - .5) / .45) * 10) / 2;   // 0 a 5 px, em passos de 0,5: só refaz o filtro quando muda
+      if (b !== o.blur){ o.blur = b; o.img.style.filter = b ? 'blur(' + b + 'px)' : '' }
+    });
+  }
+  (function labLoop(){
+    if (labPin){
+      var r = labTrack.getBoundingClientRect();
+      if (r.bottom > -50 && r.top < window.innerHeight + 50) labFrame(r.top);
+    }
+    requestAnimationFrame(labLoop);
+  })();
+
+  // medidas que dependem do tamanho da janela
+  var hero = $('#inicio');
+  function measure(){
+    labLayout();   // antes das sanfonas: Projetos mede até o título do Laboratório
+    accPP.layout(); accSK.layout();
+    onScroll();
+  }
+
+  // cruzes da faixa fixa: giram conforme a rolagem, 0,3° por pixel (mesma regra de meermohsin.me)
+  // quando a rolagem para, o + assenta no múltiplo de 90° mais próximo e nunca fica torto
+  var crosses = $$('.hero-bar .cross i'), crossY = window.scrollY, crossA = 0, crossTm = 0;
+  function crossSet(a, settle){
+    crosses.forEach(function(c){
+      c.style.transition = settle ? 'transform .5s cubic-bezier(.215,.61,.355,1)' : 'none';
+      c.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+    });
+  }
+
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY;
+    if (!reduced && y !== crossY){
+      crossA += (y - crossY) * .3; crossY = y;
+      crossSet(crossA, false);
+      clearTimeout(crossTm);
+      crossTm = setTimeout(function(){ crossA = Math.round(crossA / 90) * 90; crossSet(crossA, true) }, 140);
+    }
+    accPP.update(); accSK.update();
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll) } }, {passive:true});
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
+
+  // A entrada mantém o retrato e o lettering nas posições da composição.
+  setTimeout(function(){
+    hero.classList.add('ready');
+    // A faixa inferior também entra sem depender da margem do observador de scroll.
+    $$('.rv', hero).concat($$('.hero-bar, .hero-ticks')).forEach(function(el){ el.classList.add('in') });
+  }, 60);
+
+  // cursor de marca
+  var cur = $('#cur');
+  if (fine && !reduced){
+    var curLabel = $('span', cur), tx = 0, ty = 0, cx = 0, cy = 0, started = false;
+    window.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!started){ started = true; cx = tx; cy = ty; cur.classList.add('on') }
+    }, {passive:true});
+    document.addEventListener('mouseover', function(e){
+      var t = e.target.closest && e.target.closest('[data-cur]');
+      cur.classList.toggle('big', !!t);
+      curLabel.textContent = t ? t.getAttribute('data-cur') : '';
+    });
+    document.addEventListener('mouseleave', function(){ cur.classList.remove('on'); started = false });
+    (function loop(){
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Chamadas dos projetos e serviços; sem número, levam à seção de contato.
+  if (CONFIG.whatsapp) $$('[data-wa]').forEach(function(a){
+    a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(a.getAttribute('data-wa'));
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  // Contato: entrada leve quando a seção chega (sem linha de luz desde 21/11/2026).
+  // (o link do botão vem do data-wa acima, com CONFIG.whatsapp)
+  (function(){
+    var ct = $('#contato'), title = $('#ct-title'), cta = $('#ctWa');
+    if (!ct || !title) return;
+    // letras do título em spans (acendem em cascata)
+    // (uma linha pode ter trechos .w, como "merece " + "presença." em laranja: cada trecho é quebrado em letras)
+    $$('.ln', title).forEach(function(ln){
+      var parts = $$('.w', ln); if (!parts.length) parts = [ln];
+      parts.forEach(function(el){
+        var txt = el.textContent; el.textContent = '';
+        Array.from(txt).forEach(function(ch){ var s = document.createElement('span'); s.setAttribute('data-c', ''); s.textContent = ch; el.appendChild(s) });
+      });
+    });
+    var chars = $$('[data-c]', title);
+    function show(){
+      ct.classList.add('in');
+      chars.forEach(function(c, i){ if (!reduced) c.style.animationDelay = (.15 + i * .03).toFixed(2) + 's'; c.setAttribute('data-lit', '') });
+      cta.classList.add('on');
+    }
+    if ('IntersectionObserver' in window && !reduced){
+      new IntersectionObserver(function(en, ob){ if (en[0].isIntersecting){ show(); ob.disconnect() } }, {threshold: .35}).observe(ct);
+    } else show();
+  })();
+})();
+</script>
+</body>
+</html>
